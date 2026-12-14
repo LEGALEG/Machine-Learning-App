@@ -1,0 +1,6 @@
+[server]
+# Batas dosen: file maksimal 5 MB
+maxUploadSize = 5
+
+[theme]
+primaryColor = "#2563EB"

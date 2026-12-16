@@ -854,6 +854,35 @@ with tab_supervised:
 
     
 
+
+st.markdown("""
+<style>
+.st-key-home_buka_svc button,
+.st-key-home_buka_poly button,
+.st-key-home_buka_svr button {
+    width: auto !important;
+    min-height: 34px !important;
+    padding: 7px 13px !important;
+    border: 1px solid #DDE8DF !important;
+    border-radius: 30px !important;
+    background: #F6F8F3 !important;
+    color: #356B56 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+
+.st-key-home_buka_svc button:hover,
+.st-key-home_buka_poly button:hover,
+.st-key-home_buka_svr button:hover {
+    background: #E8F0E9 !important;
+    border-color: #356B56 !important;
+    color: #356B56 !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
+
 st.markdown("**Klasifikasi**")
 
 if "algoritma_home_aktif" not in st.session_state:
@@ -875,7 +904,9 @@ if st.button(
 ):
     pass
 
+
 if st.session_state.algoritma_home_aktif == "svc":
+
     st.markdown("""
     ### Support Vector Machine (SVC)
 
@@ -890,12 +921,17 @@ if st.session_state.algoritma_home_aktif == "svc":
     2. Menentukan margin terbesar.
     3. Mengidentifikasi support vector.
     4. Mengklasifikasikan data baru.
+    """)
 
-    **Rumus Hyperplane**
+    st.markdown("**Rumus Hyperplane**")
+    st.latex(r"w^T x+b=0")
 
-    \[
-    w^T x+b=0
-    \]
+    st.markdown("""
+    **Keterangan**
+
+    - w = vektor bobot.
+    - x = vektor fitur.
+    - b = bias atau konstanta.
 
     **Contoh Kasus**
 
@@ -906,6 +942,7 @@ if st.session_state.algoritma_home_aktif == "svc":
 
 st.markdown("**Regresi**")
 
+
 if st.button(
     "Regresi Polinomial  ▾" if st.session_state.algoritma_home_aktif == "poly" else "Regresi Polinomial  +",
     key="home_buka_poly",
@@ -914,20 +951,29 @@ if st.button(
 ):
     pass
 
+
 if st.session_state.algoritma_home_aktif == "poly":
-    st.markdown(r"""
+
+    st.markdown("""
     ### Regresi Polinomial
 
     **Pengertian**
 
     Regresi Polinomial merupakan metode regresi untuk menggambarkan
     hubungan variabel X dan Y yang membentuk pola nonlinier.
+    """)
 
-    **Persamaan Model**
+    st.markdown("**Persamaan Model**")
+    st.latex(r"\hat{Y}=b_0+b_1X+b_2X^2+\cdots+b_kX^k")
 
-    \[
-    \hat{Y}=b_0+b_1X+b_2X^2+\cdots+b_kX^k
-    \]
+    st.markdown("""
+    **Keterangan**
+
+    - Ŷ = nilai prediksi.
+    - b₀ = konstanta.
+    - b₁, b₂, ..., bₖ = koefisien regresi.
+    - X = variabel independen.
+    - k = derajat polinomial.
 
     **Cara Kerja**
 
@@ -950,8 +996,10 @@ if st.button(
 ):
     pass
 
+
 if st.session_state.algoritma_home_aktif == "svr":
-    st.markdown(r"""
+
+    st.markdown("""
     ### Support Vector Regression (SVR)
 
     **Pengertian**
@@ -965,12 +1013,22 @@ if st.session_state.algoritma_home_aktif == "svr":
     2. Membentuk epsilon-tube.
     3. Mengidentifikasi support vector.
     4. Mengoptimalkan kesalahan prediksi.
+    """)
 
-    **Persamaan Fungsi Regresi**
+    st.markdown("**Persamaan Fungsi Regresi**")
+    st.latex(r"f(x)=w^T\phi(x)+b")
 
-    \[
-    f(x)=w^T\phi(x)+b
-    \]
+    st.markdown("**Fungsi Epsilon-Insensitive Loss**")
+    st.latex(r"L_\epsilon(y,f(x))=\max(0,|y-f(x)|-\epsilon)")
+
+    st.markdown("""
+    **Keterangan**
+
+    - f(x) = nilai prediksi.
+    - φ(x) = transformasi fitur.
+    - w = vektor bobot.
+    - b = bias.
+    - ε = batas toleransi kesalahan.
 
     **Contoh Kasus**
 

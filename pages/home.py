@@ -15,20 +15,14 @@ anggota_html = ""
 
 for i, anggota in enumerate(ANGGOTA, start=1):
     nama = html.escape(str(anggota.get("nama", "-")))
-    nim = html.escape(str(anggota.get("nim", "-")))
-    peran = html.escape(str(anggota.get("peran", "")))
-
     nomor = str(i).zfill(2)
 
     anggota_html += f"""
     <div class="team-card">
-        <div class="team-avatar">
-            <span>{nomor}</span>
-        </div>
+        <div class="team-avatar">{nomor}</div>
         <div class="team-info">
             <div class="team-name">{nama}</div>
-            <div class="team-nim">{nim}</div>
-            {"<div class='team-role'>" + peran + "</div>" if peran else ""}
+            <div class="team-role">Tim Pengembang BAHLIL</div>
         </div>
         <div class="team-arrow">↗</div>
     </div>
@@ -331,9 +325,11 @@ div[data-testid="stPageLink"] a {
     font-weight: 700 !important;
 }
 
-/* TEAM SECTION */
+/* CREDIT SECTION */
 
 .team-section {
+    position: relative;
+    overflow: hidden;
     background:
         radial-gradient(circle at 90% 10%, rgba(76, 153, 117, .22), transparent 30%),
         linear-gradient(135deg, #173D32, #205642);
@@ -341,7 +337,6 @@ div[data-testid="stPageLink"] a {
     padding: 48px;
     margin-top: 75px;
     color: #F7F5E9;
-    overflow: hidden;
 }
 
 .team-eyebrow {
@@ -419,12 +414,6 @@ div[data-testid="stPageLink"] a {
     font-weight: 800;
     line-height: 1.5;
     overflow-wrap: anywhere;
-}
-
-.team-nim {
-    color: #C7D9CE;
-    font-size: 11px;
-    margin-top: 4px;
 }
 
 .team-role {
@@ -705,10 +694,7 @@ st.page_link(
 
 st.markdown(f"""
 <div class="bahlil-home team-section reveal">
-
-    <div class="team-eyebrow">
-        05 — THE PEOPLE BEHIND BAHLIL
-    </div>
+    <div class="team-eyebrow">05 — Di Balik BAHLIL</div>
 
     <div class="team-title">
         Sebuah karya,<br>
@@ -716,10 +702,8 @@ st.markdown(f"""
     </div>
 
     <div class="team-description">
-        BAHLIL lahir dari kolaborasi, eksplorasi data,
-        dan semangat untuk memahami machine learning.
-        Setiap proses merupakan bagian dari perjalanan
-        belajar dan berkarya bersama.
+        Platform ini dikembangkan sebagai bagian dari proyek
+        pembelajaran Machine Learning.
     </div>
 
     <div class="team-grid">
@@ -739,6 +723,5 @@ st.markdown(f"""
             2026
         </div>
     </div>
-
 </div>
 """, unsafe_allow_html=True)

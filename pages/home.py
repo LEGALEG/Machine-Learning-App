@@ -853,19 +853,27 @@ with tab_supervised:
     )
 
     
+
 st.markdown("**Klasifikasi**")
 
 if "algoritma_home_aktif" not in st.session_state:
     st.session_state.algoritma_home_aktif = None
 
+
+def pilih_algoritma(nama):
+    if st.session_state.algoritma_home_aktif == nama:
+        st.session_state.algoritma_home_aktif = None
+    else:
+        st.session_state.algoritma_home_aktif = nama
+
+
 if st.button(
     "SVM (SVC)  ▾" if st.session_state.algoritma_home_aktif == "svc" else "SVM (SVC)  +",
     key="home_buka_svc",
-    use_container_width=True
+    on_click=pilih_algoritma,
+    args=("svc",)
 ):
-    st.session_state.algoritma_home_aktif = (
-        None if st.session_state.algoritma_home_aktif == "svc" else "svc"
-    )
+    pass
 
 if st.session_state.algoritma_home_aktif == "svc":
     st.markdown("""
@@ -877,10 +885,17 @@ if st.session_state.algoritma_home_aktif == "svc":
     yang digunakan untuk memisahkan data ke dalam kelompok atau kelas.
 
     **Cara Kerja**
-    - Menentukan hyperplane sebagai batas pemisah kelas.
-    - Menentukan margin terbesar.
-    - Mengidentifikasi support vector.
-    - Mengklasifikasikan data baru.
+
+    1. Menentukan hyperplane sebagai batas pemisah kelas.
+    2. Menentukan margin terbesar.
+    3. Mengidentifikasi support vector.
+    4. Mengklasifikasikan data baru.
+
+    **Rumus Hyperplane**
+
+    \[
+    w^T x+b=0
+    \]
 
     **Contoh Kasus**
 
@@ -888,18 +903,16 @@ if st.session_state.algoritma_home_aktif == "svc":
     dan nilai ujian menjadi dua kategori.
     """)
 
-    # Masukkan kode simulasi SVC di sini
 
 st.markdown("**Regresi**")
 
 if st.button(
     "Regresi Polinomial  ▾" if st.session_state.algoritma_home_aktif == "poly" else "Regresi Polinomial  +",
     key="home_buka_poly",
-    use_container_width=True
+    on_click=pilih_algoritma,
+    args=("poly",)
 ):
-    st.session_state.algoritma_home_aktif = (
-        None if st.session_state.algoritma_home_aktif == "poly" else "poly"
-    )
+    pass
 
 if st.session_state.algoritma_home_aktif == "poly":
     st.markdown(r"""
@@ -917,26 +930,25 @@ if st.session_state.algoritma_home_aktif == "poly":
     \]
 
     **Cara Kerja**
-    - Membentuk variabel pangkat X.
-    - Mengestimasi koefisien regresi.
-    - Membentuk kurva prediksi.
-    - Mengevaluasi kesesuaian model.
+
+    1. Membentuk variabel pangkat X.
+    2. Mengestimasi koefisien regresi.
+    3. Membentuk kurva prediksi.
+    4. Mengevaluasi kesesuaian model.
 
     **Contoh Kasus**
 
     Memprediksi nilai ujian mahasiswa berdasarkan jam belajar.
     """)
 
-    # Masukkan kode simulasi Regresi Polinomial di sini
 
 if st.button(
     "SVM (SVR)  ▾" if st.session_state.algoritma_home_aktif == "svr" else "SVM (SVR)  +",
     key="home_buka_svr",
-    use_container_width=True
+    on_click=pilih_algoritma,
+    args=("svr",)
 ):
-    st.session_state.algoritma_home_aktif = (
-        None if st.session_state.algoritma_home_aktif == "svr" else "svr"
-    )
+    pass
 
 if st.session_state.algoritma_home_aktif == "svr":
     st.markdown(r"""
@@ -948,17 +960,23 @@ if st.session_state.algoritma_home_aktif == "svr":
     yang digunakan untuk memprediksi nilai numerik.
 
     **Cara Kerja**
-    - Menentukan fungsi regresi.
-    - Membentuk epsilon-tube.
-    - Mengidentifikasi support vector.
-    - Mengoptimalkan kesalahan prediksi.
+
+    1. Menentukan fungsi regresi.
+    2. Membentuk epsilon-tube.
+    3. Mengidentifikasi support vector.
+    4. Mengoptimalkan kesalahan prediksi.
+
+    **Persamaan Fungsi Regresi**
+
+    \[
+    f(x)=w^T\phi(x)+b
+    \]
 
     **Contoh Kasus**
 
     Memprediksi penjualan berdasarkan biaya promosi.
     """)
 
-    # Masukkan kode simulasi SVR di sini
 
 
 with tab_unsupervised:

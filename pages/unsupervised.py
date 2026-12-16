@@ -78,6 +78,7 @@ if jalan:
         "tabel": tabel, "pca": koord, "pca_var": pca.explained_variance_ratio_,
     }
 
+
 with kanan:
     h = st.session_state.hasil_clustering
     if h is None:
@@ -86,35 +87,158 @@ with kanan:
 
     st.markdown(f"**{h['algoritma']}** · {len(h['fitur'])} fitur")
     kolom = st.columns(len(h["metrik"]))
+
     for k, (nama, nilai) in zip(kolom, h["metrik"].items()):
         k.metric(nama, f"{nilai:.4f}" if isinstance(nilai, float) else nilai)
-    if h["metrik"]["Jumlah cluster"] < 2:
-        st.warning("Hanya terbentuk kurang dari 2 cluster, jadi metrik evaluasi tidak bisa dihitung. "
-                   "Coba ubah parameter.")
-    st.caption("Silhouette, Davies-Bouldin, dan Calinski-Harabasz dihitung tanpa titik noise. "
-               "Ketiganya cenderung lebih tinggi untuk cluster berbentuk cembung, jadi kurang adil "
-               "untuk metode berbasis kepadatan seperti DBSCAN dan Mean Shift.")
 
+    st.caption(
+        "Silhouette, Davies-Bouldin, dan Calinski-Harabasz dihitung tanpa titik noise. "
+        "Ketiganya cenderung lebih tinggi untuk cluster berbentuk cembung, jadi kurang adil "
+        "untuk metode berbasis kepadatan seperti DBSCAN dan Mean Shift."
+    )
+
+    # INTERPRETASI HASIL CLUSTERING
+    with st.container(border=True):
+        st.markdown("### Interpretasi Hasil Clustering")
+
+        metrik = h["metrik"]
+        n_cluster = metrik["Jumlah cluster"]
+        n_noise = metrik["Titik noise"]
+        total_data = len(h["tabel"])
+        persen_noise = (n_noise / total_data * 100) if total_data else 0
+
+        if n_cluster < 2:
+            st.warning(
+                "Cluster yang terbentuk kurang dari dua. "
+                "Kualitas pemisahan cluster belum dapat dievaluasi "
+                "menggunakan metrik internal. Coba sesuaikan parameter "
+                "atau algoritma clustering."
+            )
+        else:
+            st.markdown(
+                f"- **Jumlah cluster ({n_cluster})**: "
+                f"Data berhasil dikelompokkan menjadi {n_cluster} "
+                "cluster berdasarkan kemiripan karakteristik fitur."
+            )
+
+            st.markdown(
+                f"- **Titik noise ({n_noise})**: "
+                f"Terdapat {n_noise} data yang tidak dimasukkan "
+                "ke dalam cluster."
+            )
+
+            if n_noise > 0:
+                st.info(
+                    f"Sekitar {persen_noise:.2f}% dari seluruh data "
+                    "teridentifikasi sebagai noise atau titik yang "
+                    "tidak masuk ke cluster."
+                )
+
+            if "Silhouette (↑)" in metrik:
+                sil = metrik["Silhouette (↑)"]
+
+                st.markdown(
+                    f"- **Silhouette Score ({sil:.4f})**: "
+                    "mengukur seberapa dekat suatu data dengan "
+                    "cluster-nya dibandingkan cluster lain."
+                )
+
+                if sil >= 0.5:
+                    st.success(
+                        "Silhouette menunjukkan pemisahan cluster "
+                        "yang relatif baik."
+                    )
+                elif sil >= 0.25:
+                    st.info(
+                        "Silhouette menunjukkan struktur cluster "
+                        "yang masih cukup lemah atau sedang."
+                    )
+                else:
+                    st.warning(
+                        "Silhouette menunjukkan pemisahan cluster "
+                        "yang kurang jelas. Beberapa data mungkin "
+                        "berada dekat dengan cluster lain."
+                    )
+
+            if "Davies-Bouldin (↓)" in metrik:
+                db = metrik["Davies-Bouldin (↓)"]
+
+                st.markdown(
+                    f"- **Davies-Bouldin Index ({db:.4f})**: "
+                    "mengukur kemiripan antarcluster berdasarkan "
+                    "kekompakan dan jarak antarkelompok. "
+                    "Nilai yang lebih rendah umumnya lebih baik."
+                )
+
+            if "Calinski-Harabasz (↑)" in metrik:
+                ch = metrik["Calinski-Harabasz (↑)"]
+
+                st.markdown(
+                    f"- **Calinski-Harabasz Index ({ch:.4f})**: "
+                    "mengukur perbandingan variasi antarcluster "
+                    "dengan variasi di dalam cluster. "
+                    "Nilai yang lebih tinggi umumnya lebih baik."
+                )
+
+            st.caption(
+                "Penilaian metrik merupakan panduan umum. "
+                "Davies-Bouldin dan Calinski-Harabasz tidak memiliki "
+                "batas universal untuk menentukan clustering baik "
+                "atau buruk. Interpretasi juga perlu mempertimbangkan "
+                "algoritma dan karakteristik data."
+            )
+
+    # TAB HASIL CLUSTERING
     tabel = h["tabel"]
-    t_vis, t_profil, t_tabel = st.tabs(["Visualisasi", "Profil cluster", "Keanggotaan"])
+    t_vis, t_profil, t_tabel = st.tabs(
+        ["Visualisasi", "Profil cluster", "Keanggotaan"]
+    )
+
     with t_vis:
         lab = tabel["cluster"].astype(str).replace("-1", "noise")
+
         if h["pca"].shape[1] == 2:
             var = h["pca_var"]
-            fig = px.scatter(x=h["pca"][:, 0], y=h["pca"][:, 1], color=lab,
-                             labels={"x": f"PC1 ({var[0]:.0%})", "y": f"PC2 ({var[1]:.0%})",
-                                     "color": "Cluster"},
-                             title="Sebaran cluster (proyeksi PCA 2D)", opacity=0.75)
+            fig = px.scatter(
+                x=h["pca"][:, 0],
+                y=h["pca"][:, 1],
+                color=lab,
+                labels={
+                    "x": f"PC1 ({var[0]:.0%})",
+                    "y": f"PC2 ({var[1]:.0%})",
+                    "color": "Cluster"
+                },
+                title="Sebaran cluster (proyeksi PCA 2D)",
+                opacity=0.75
+            )
         else:
-            fig = px.strip(x=h["pca"][:, 0], color=lab, title="Sebaran cluster (1 fitur)")
+            fig = px.strip(
+                x=h["pca"][:, 0],
+                color=lab,
+                title="Sebaran cluster (1 fitur)"
+            )
+
         st.plotly_chart(fig, width="stretch")
+
         uk = lab.value_counts().rename_axis("Cluster").reset_index(name="Jumlah")
-        st.plotly_chart(px.bar(uk, x="Cluster", y="Jumlah", title="Ukuran cluster"),
-                        width="stretch")
+        st.plotly_chart(
+            px.bar(uk, x="Cluster", y="Jumlah", title="Ukuran cluster"),
+            width="stretch"
+        )
+
     with t_profil:
         st.caption("Rata-rata fitur asli (sebelum standardisasi) per cluster.")
-        st.dataframe(tabel.groupby("cluster")[h["fitur"]].mean(), width="stretch")
+        st.dataframe(
+            tabel.groupby("cluster")[h["fitur"]].mean(),
+            width="stretch"
+        )
+
     with t_tabel:
         st.dataframe(tabel, width="stretch")
-        st.download_button("Unduh hasil clustering (CSV)", tabel.to_csv(index=False).encode("utf-8"),
-                           file_name="hasil_clustering.csv", mime="text/csv")
+        st.download_button(
+            "Unduh hasil clustering (CSV)",
+            tabel.to_csv(index=False).encode("utf-8"),
+            file_name="hasil_clustering.csv",
+            mime="text/csv"
+        )
+

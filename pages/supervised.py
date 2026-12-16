@@ -128,6 +128,88 @@ with kanan:
     kolom = st.columns(len(h["metrik"]))
     for k, (nama, nilai) in zip(kolom, h["metrik"].items()):
         k.metric(nama, f"{nilai:.4f}")
+    
+    # Interpretasi Hasil Model
+    with st.container(border=True):
+        st.markdown("### Interpretasi Hasil")
+
+        if h["tugas"] == REGRESI:
+            mae = h["metrik"]["MAE"]
+            rmse = h["metrik"]["RMSE"]
+            r2 = h["metrik"]["R²"]
+
+            st.markdown(
+                f"- **MAE ({mae:.4f})**: rata-rata kesalahan "
+                f"absolut prediksi sebesar {mae:.4f} satuan target."
+            )
+
+            st.markdown(
+                f"- **RMSE ({rmse:.4f})**: menunjukkan besarnya "
+                f"kesalahan prediksi dengan penalti lebih besar "
+                f"untuk kesalahan yang besar."
+            )
+
+            st.markdown(
+                f"- **R² ({r2:.4f})**: model menjelaskan sekitar "
+                f"{r2 * 100:.2f}% variasi nilai target pada data uji."
+            )
+
+            if r2 < 0:
+                st.warning(
+                    "Nilai R² negatif menunjukkan model lebih buruk "
+                    "daripada pendekatan sederhana yang selalu "
+                    "memprediksi rata-rata target data uji."
+                )
+            elif r2 < 0.5:
+                st.info(
+                    "Kemampuan model dalam menjelaskan variasi "
+                    "target masih terbatas."
+                )
+            elif r2 < 0.75:
+                st.info(
+                    "Model mampu menjelaskan sebagian variasi target, "
+                    "tetapi masih terdapat variasi yang belum dijelaskan."
+                )
+            else:
+                st.success(
+                    "Model mampu menjelaskan sebagian besar variasi "
+                    "target pada data uji."
+                )
+
+        else:
+            accuracy = h["metrik"]["Accuracy"]
+            precision = h["metrik"]["Precision (macro)"]
+            recall = h["metrik"]["Recall (macro)"]
+            f1 = h["metrik"]["F1 (macro)"]
+
+            st.markdown(
+                f"- **Accuracy ({accuracy:.4f})**: "
+                f"{accuracy * 100:.2f}% prediksi pada data uji "
+                f"berhasil diklasifikasikan dengan benar."
+            )
+
+            st.markdown(
+                f"- **Precision Macro ({precision:.4f})**: "
+                f"rata-rata ketepatan prediksi positif pada setiap kelas."
+            )
+
+            st.markdown(
+                f"- **Recall Macro ({recall:.4f})**: "
+                f"rata-rata kemampuan model mengenali anggota "
+                f"dari setiap kelas."
+            )
+
+            st.markdown(
+                f"- **F1 Macro ({f1:.4f})**: "
+                f"rata-rata harmonis antara precision dan recall "
+                f"untuk setiap kelas."
+            )
+
+            st.info(
+                "Metrik macro memberikan bobot yang sama pada setiap "
+                "kelas, sehingga kinerja kelas minoritas juga "
+                "diperhitungkan."
+            )
 
     t_vis, t_pred = st.tabs(["Visualisasi", "Hasil prediksi"])
     tabel = h["tabel"]

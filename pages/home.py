@@ -15,6 +15,7 @@ anggota_html = ""
 
 for i, anggota in enumerate(ANGGOTA, start=1):
     nama = html.escape(str(anggota.get("nama", "-")))
+    nim = html.escape(str(anggota.get("nim", anggota.get("NIM", "-"))))
     nomor = str(i).zfill(2)
 
     anggota_html += f"""
@@ -22,6 +23,7 @@ for i, anggota in enumerate(ANGGOTA, start=1):
         <div class="team-avatar">{nomor}</div>
         <div class="team-info">
             <div class="team-name">{nama}</div>
+            <div class="team-nim">NIM {nim}</div>
             <div class="team-role">Tim Pengembang BAHLIL</div>
         </div>
         <div class="team-arrow">↗</div>
@@ -406,6 +408,7 @@ div[data-testid="stPageLink"] a {
 
 .team-info {
     min-width: 0;
+    flex: 1;
 }
 
 .team-name {
@@ -414,6 +417,14 @@ div[data-testid="stPageLink"] a {
     font-weight: 800;
     line-height: 1.5;
     overflow-wrap: anywhere;
+}
+
+.team-nim {
+    color: #C7D9CE;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .5px;
+    margin-top: 5px;
 }
 
 .team-role {
@@ -511,6 +522,17 @@ div[data-testid="stPageLink"] a {
 
     .team-card {
         padding: 16px;
+    }
+
+    .team-avatar {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        font-size: 16px;
+    }
+
+    .team-name {
+        font-size: 13px;
     }
 
     .team-footer {
@@ -694,7 +716,7 @@ st.page_link(
 
 st.markdown(f"""
 <div class="bahlil-home team-section reveal">
-    <div class="team-eyebrow">05 — Di Balik BAHLIL</div>
+    <div class="team-eyebrow">05 — DI BALIK BAHLIL</div>
 
     <div class="team-title">
         Sebuah karya,<br>
@@ -702,8 +724,10 @@ st.markdown(f"""
     </div>
 
     <div class="team-description">
-        Platform ini dikembangkan sebagai bagian dari proyek
-        pembelajaran Machine Learning.
+        Platform ini dikembangkan melalui kolaborasi
+        sebagai bagian dari proyek pembelajaran Machine Learning.
+        Setiap anggota berkontribusi dalam membangun BAHLIL
+        sebagai platform eksplorasi dan analisis data.
     </div>
 
     <div class="team-grid">

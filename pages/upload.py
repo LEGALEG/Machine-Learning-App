@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+import plotly.express as px
 
 from core.data import MAKS_BARIS, MAKS_FITUR, MAKS_MB, DataTidakValid, baca_csv, ringkasan
 
@@ -49,3 +50,95 @@ if df is not None:
         st.dataframe(ringkasan(df), width="stretch")
     with st.expander("Statistik deskriptif"):
         st.dataframe(df.describe(include="all").T, width="stretch")
+
+
+    
+    st.divider()
+    st.subheader("Visualisasi Distribusi Data")
+    st.caption("Amati pola persebaran data dan identifikasi nilai pencilan pada setiap variabel numerik.")
+
+    kolom_numerik = df.select_dtypes(include="number").columns.tolist()
+
+    if kolom_numerik:
+        kolom = st.selectbox(
+            "Pilih variabel",
+            kolom_numerik
+        )
+
+        tab1, tab2 = st.tabs(["Histogram", "Boxplot"])
+
+        with tab1:
+            fig = px.histogram(
+                df,
+                x=kolom,
+                nbins=25,
+                title=f"Distribusi Frekuensi {kolom}",
+                color_discrete_sequence=["#198754"],
+                template="plotly_white"
+            )
+
+            fig.update_traces(
+                marker_line_color="white",
+                marker_line_width=1,
+                opacity=0.9
+            )
+
+            fig.update_layout(
+                height=430,
+                title=dict(
+                    x=0.02,
+                    font=dict(size=18, color="#263238")
+                ),
+                xaxis_title=kolom,
+                yaxis_title="Frekuensi",
+                font=dict(family="Arial", size=12, color="#455A64"),
+                margin=dict(l=50, r=30, t=65, b=50),
+                bargap=0.08,
+                showlegend=False
+            )
+
+            fig.update_xaxes(showgrid=False, zeroline=False)
+            fig.update_yaxes(showgrid=True, gridcolor="#EAEAEA", zeroline=False)
+
+            st.plotly_chart(fig, width="stretch")
+
+        with tab2:
+            fig = px.box(
+                df,
+                x=kolom,
+                points="outliers",
+                orientation="h",
+                title=f"Boxplot {kolom}",
+                template="plotly_white"
+            )
+
+            fig.update_traces(
+                fillcolor="rgba(25,135,84,0.25)",
+                line=dict(color="#198754", width=2),
+                marker=dict(
+                    color="#198754",
+                    size=7,
+                    opacity=0.7
+                )
+            )
+
+            fig.update_layout(
+                height=320,
+                title=dict(
+                    x=0.02,
+                    font=dict(size=18, color="#263238")
+                ),
+                xaxis_title=kolom,
+                yaxis_title="",
+                font=dict(family="Arial", size=12, color="#455A64"),
+                margin=dict(l=40, r=30, t=65, b=50),
+                showlegend=False
+            )
+
+            fig.update_xaxes(showgrid=True, gridcolor="#EAEAEA", zeroline=False)
+            fig.update_yaxes(showgrid=False, showticklabels=False)
+
+            st.plotly_chart(fig, width="stretch")
+
+    else:
+        st.info("Tidak terdapat variabel numerik.")

@@ -841,25 +841,30 @@ with c2:
     )
 
 
+
 tab_supervised, tab_unsupervised = st.tabs([
     "Supervised Learning",
     "Unsupervised Learning"
 ])
 
-with tab_supervised:
-    st.markdown("#### Algoritma Supervised Learning")
-    st.write(
-        "BAHLIL menyediakan algoritma untuk dua jenis tugas berikut."
-    )
+if "algoritma_home_aktif" not in st.session_state:
+    st.session_state.algoritma_home_aktif = None
 
-    
+
+def pilih_algoritma(nama):
+    if st.session_state.algoritma_home_aktif == nama:
+        st.session_state.algoritma_home_aktif = None
+    else:
+        st.session_state.algoritma_home_aktif = nama
 
 
 st.markdown("""
 <style>
 .st-key-home_buka_svc button,
 .st-key-home_buka_poly button,
-.st-key-home_buka_svr button {
+.st-key-home_buka_svr button,
+.st-key-home_buka_mean_shift button,
+.st-key-home_buka_dbscan button {
     width: auto !important;
     min-height: 34px !important;
     padding: 7px 13px !important;
@@ -874,7 +879,9 @@ st.markdown("""
 
 .st-key-home_buka_svc button:hover,
 .st-key-home_buka_poly button:hover,
-.st-key-home_buka_svr button:hover {
+.st-key-home_buka_svr button:hover,
+.st-key-home_buka_mean_shift button:hover,
+.st-key-home_buka_dbscan button:hover {
     background: #E8F0E9 !important;
     border-color: #356B56 !important;
     color: #356B56 !important;
@@ -883,158 +890,143 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-st.markdown("**Klasifikasi**")
+with tab_supervised:
+    st.markdown("#### Algoritma Supervised Learning")
+    st.write(
+        "BAHLIL menyediakan algoritma untuk dua jenis tugas berikut."
+    )
 
-if "algoritma_home_aktif" not in st.session_state:
-    st.session_state.algoritma_home_aktif = None
+    st.markdown("**Klasifikasi**")
 
+    if st.button(
+        "SVM (SVC)  ▾" if st.session_state.algoritma_home_aktif == "svc" else "SVM (SVC)  +",
+        key="home_buka_svc",
+        on_click=pilih_algoritma,
+        args=("svc",)
+    ):
+        pass
 
-def pilih_algoritma(nama):
-    if st.session_state.algoritma_home_aktif == nama:
-        st.session_state.algoritma_home_aktif = None
-    else:
-        st.session_state.algoritma_home_aktif = nama
+    if st.session_state.algoritma_home_aktif == "svc":
+        st.markdown("""
+        ### Support Vector Machine (SVC)
 
+        **Pengertian**
 
-if st.button(
-    "SVM (SVC)  ▾" if st.session_state.algoritma_home_aktif == "svc" else "SVM (SVC)  +",
-    key="home_buka_svc",
-    on_click=pilih_algoritma,
-    args=("svc",)
-):
-    pass
+        SVM (Support Vector Classification) merupakan algoritma klasifikasi
+        yang digunakan untuk memisahkan data ke dalam kelompok atau kelas.
 
+        **Cara Kerja**
 
-if st.session_state.algoritma_home_aktif == "svc":
+        1. Menentukan hyperplane sebagai batas pemisah kelas.
+        2. Menentukan margin terbesar.
+        3. Mengidentifikasi support vector.
+        4. Mengklasifikasikan data baru.
+        """)
 
-    st.markdown("""
-    ### Support Vector Machine (SVC)
+        st.markdown("**Rumus Hyperplane**")
+        st.latex(r"w^T x+b=0")
 
-    **Pengertian**
+        st.markdown("""
+        **Keterangan**
 
-    SVM (Support Vector Classification) merupakan algoritma klasifikasi
-    yang digunakan untuk memisahkan data ke dalam kelompok atau kelas.
+        - w = vektor bobot.
+        - x = vektor fitur.
+        - b = bias atau konstanta.
 
-    **Cara Kerja**
+        **Contoh Kasus**
 
-    1. Menentukan hyperplane sebagai batas pemisah kelas.
-    2. Menentukan margin terbesar.
-    3. Mengidentifikasi support vector.
-    4. Mengklasifikasikan data baru.
-    """)
+        Mengklasifikasikan mahasiswa berdasarkan jam belajar
+        dan nilai ujian menjadi dua kategori.
+        """)
 
-    st.markdown("**Rumus Hyperplane**")
-    st.latex(r"w^T x+b=0")
+    st.markdown("**Regresi**")
 
-    st.markdown("""
-    **Keterangan**
+    if st.button(
+        "Regresi Polinomial  ▾" if st.session_state.algoritma_home_aktif == "poly" else "Regresi Polinomial  +",
+        key="home_buka_poly",
+        on_click=pilih_algoritma,
+        args=("poly",)
+    ):
+        pass
 
-    - w = vektor bobot.
-    - x = vektor fitur.
-    - b = bias atau konstanta.
+    if st.session_state.algoritma_home_aktif == "poly":
+        st.markdown("""
+        ### Regresi Polinomial
 
-    **Contoh Kasus**
+        **Pengertian**
 
-    Mengklasifikasikan mahasiswa berdasarkan jam belajar
-    dan nilai ujian menjadi dua kategori.
-    """)
+        Regresi Polinomial merupakan metode regresi untuk menggambarkan
+        hubungan variabel X dan Y yang membentuk pola nonlinier.
+        """)
 
+        st.markdown("**Persamaan Model**")
+        st.latex(r"\hat{Y}=b_0+b_1X+b_2X^2+\cdots+b_kX^k")
 
-st.markdown("**Regresi**")
+        st.markdown("""
+        **Keterangan**
 
+        - Ŷ = nilai prediksi.
+        - b₀ = konstanta.
+        - b₁, b₂, ..., bₖ = koefisien regresi.
+        - X = variabel independen.
+        - k = derajat polinomial.
 
-if st.button(
-    "Regresi Polinomial  ▾" if st.session_state.algoritma_home_aktif == "poly" else "Regresi Polinomial  +",
-    key="home_buka_poly",
-    on_click=pilih_algoritma,
-    args=("poly",)
-):
-    pass
+        **Cara Kerja**
 
+        1. Membentuk variabel pangkat X.
+        2. Mengestimasi koefisien regresi.
+        3. Membentuk kurva prediksi.
+        4. Mengevaluasi kesesuaian model.
 
-if st.session_state.algoritma_home_aktif == "poly":
+        **Contoh Kasus**
 
-    st.markdown("""
-    ### Regresi Polinomial
+        Memprediksi nilai ujian mahasiswa berdasarkan jam belajar.
+        """)
 
-    **Pengertian**
+    if st.button(
+        "SVM (SVR)  ▾" if st.session_state.algoritma_home_aktif == "svr" else "SVM (SVR)  +",
+        key="home_buka_svr",
+        on_click=pilih_algoritma,
+        args=("svr",)
+    ):
+        pass
 
-    Regresi Polinomial merupakan metode regresi untuk menggambarkan
-    hubungan variabel X dan Y yang membentuk pola nonlinier.
-    """)
+    if st.session_state.algoritma_home_aktif == "svr":
+        st.markdown("""
+        ### Support Vector Regression (SVR)
 
-    st.markdown("**Persamaan Model**")
-    st.latex(r"\hat{Y}=b_0+b_1X+b_2X^2+\cdots+b_kX^k")
+        **Pengertian**
 
-    st.markdown("""
-    **Keterangan**
+        SVR merupakan pengembangan Support Vector Machine
+        yang digunakan untuk memprediksi nilai numerik.
 
-    - Ŷ = nilai prediksi.
-    - b₀ = konstanta.
-    - b₁, b₂, ..., bₖ = koefisien regresi.
-    - X = variabel independen.
-    - k = derajat polinomial.
+        **Cara Kerja**
 
-    **Cara Kerja**
+        1. Menentukan fungsi regresi.
+        2. Membentuk epsilon-tube.
+        3. Mengidentifikasi support vector.
+        4. Mengoptimalkan kesalahan prediksi.
+        """)
 
-    1. Membentuk variabel pangkat X.
-    2. Mengestimasi koefisien regresi.
-    3. Membentuk kurva prediksi.
-    4. Mengevaluasi kesesuaian model.
+        st.markdown("**Persamaan Fungsi Regresi**")
+        st.latex(r"f(x)=w^T\phi(x)+b")
 
-    **Contoh Kasus**
+        st.markdown("**Fungsi Epsilon-Insensitive Loss**")
+        st.latex(r"L_\epsilon(y,f(x))=\max(0,|y-f(x)|-\epsilon)")
 
-    Memprediksi nilai ujian mahasiswa berdasarkan jam belajar.
-    """)
+        st.markdown("""
+        **Keterangan**
 
+        - f(x) = nilai prediksi.
+        - φ(x) = transformasi fitur.
+        - w = vektor bobot.
+        - b = bias.
+        - ε = batas toleransi kesalahan.
 
-if st.button(
-    "SVM (SVR)  ▾" if st.session_state.algoritma_home_aktif == "svr" else "SVM (SVR)  +",
-    key="home_buka_svr",
-    on_click=pilih_algoritma,
-    args=("svr",)
-):
-    pass
+        **Contoh Kasus**
 
-
-if st.session_state.algoritma_home_aktif == "svr":
-
-    st.markdown("""
-    ### Support Vector Regression (SVR)
-
-    **Pengertian**
-
-    SVR merupakan pengembangan Support Vector Machine
-    yang digunakan untuk memprediksi nilai numerik.
-
-    **Cara Kerja**
-
-    1. Menentukan fungsi regresi.
-    2. Membentuk epsilon-tube.
-    3. Mengidentifikasi support vector.
-    4. Mengoptimalkan kesalahan prediksi.
-    """)
-
-    st.markdown("**Persamaan Fungsi Regresi**")
-    st.latex(r"f(x)=w^T\phi(x)+b")
-
-    st.markdown("**Fungsi Epsilon-Insensitive Loss**")
-    st.latex(r"L_\epsilon(y,f(x))=\max(0,|y-f(x)|-\epsilon)")
-
-    st.markdown("""
-    **Keterangan**
-
-    - f(x) = nilai prediksi.
-    - φ(x) = transformasi fitur.
-    - w = vektor bobot.
-    - b = bias.
-    - ε = batas toleransi kesalahan.
-
-    **Contoh Kasus**
-
-    Memprediksi penjualan berdasarkan biaya promosi.
-    """)
-
+        Memprediksi penjualan berdasarkan biaya promosi.
+        """)
 
 
 with tab_unsupervised:
@@ -1044,7 +1036,118 @@ with tab_unsupervised:
         "atau pola berdasarkan kemiripan karakteristik data."
     )
 
-    tampil_html(daftar_html(algoritma_clustering))
+    st.markdown("**Clustering**")
+
+    if st.button(
+        "Mean Shift  ▾" if st.session_state.algoritma_home_aktif == "mean_shift" else "Mean Shift  +",
+        key="home_buka_mean_shift",
+        on_click=pilih_algoritma,
+        args=("mean_shift",)
+    ):
+        pass
+
+    if st.session_state.algoritma_home_aktif == "mean_shift":
+        st.markdown("""
+        ### Mean Shift Clustering
+
+        **Pengertian**
+
+        Mean Shift merupakan algoritma clustering berbasis kepadatan
+        yang digunakan untuk menemukan pusat kelompok data berdasarkan
+        distribusi titik-titik observasi.
+
+        Algoritma ini tidak mengharuskan pengguna menentukan jumlah
+        cluster di awal.
+
+        **Cara Kerja**
+
+        1. Menentukan bandwidth sebagai radius pencarian lingkungan data.
+        2. Menghitung rata-rata posisi titik dalam lingkungan tersebut.
+        3. Menggeser titik menuju rata-rata lokal.
+        4. Mengulangi proses hingga mencapai titik konvergensi.
+        5. Mengelompokkan titik yang menuju pusat kepadatan yang sama.
+        """)
+
+        st.markdown("**Rumus Mean Shift**")
+        st.latex(
+            r"m(x)=\frac{\sum_{i=1}^{n}K(x_i-x)x_i}"
+            r"{\sum_{i=1}^{n}K(x_i-x)}-x"
+        )
+
+        st.markdown("""
+        **Keterangan**
+
+        - m(x) = vektor Mean Shift.
+        - x = posisi titik yang sedang dianalisis.
+        - xᵢ = titik observasi ke-i.
+        - K = fungsi kernel.
+        - n = jumlah observasi.
+
+        **Contoh Kasus**
+
+        Mengelompokkan wilayah berdasarkan karakteristik ekonomi
+        tanpa menentukan jumlah kelompok wilayah terlebih dahulu.
+        """)
+
+    if st.button(
+        "DBSCAN  ▾" if st.session_state.algoritma_home_aktif == "dbscan" else "DBSCAN  +",
+        key="home_buka_dbscan",
+        on_click=pilih_algoritma,
+        args=("dbscan",)
+    ):
+        pass
+
+    if st.session_state.algoritma_home_aktif == "dbscan":
+        st.markdown("""
+        ### Density-Based Spatial Clustering of Applications with Noise (DBSCAN)
+
+        **Pengertian**
+
+        DBSCAN merupakan algoritma clustering berbasis kepadatan
+        yang mengelompokkan observasi berdasarkan kedekatan dan
+        kepadatan titik data.
+
+        DBSCAN dapat mengidentifikasi data pencilan (noise)
+        dan tidak mengharuskan pengguna menentukan jumlah cluster di awal.
+
+        **Cara Kerja**
+
+        1. Menentukan nilai Epsilon (ε) sebagai radius lingkungan.
+        2. Menentukan MinPts sebagai jumlah minimum titik dalam lingkungan.
+        3. Mengidentifikasi core point, border point, dan noise.
+        4. Menghubungkan titik-titik yang memenuhi kriteria kepadatan.
+        5. Membentuk cluster berdasarkan keterhubungan titik.
+        """)
+
+        st.markdown("**Persamaan Lingkungan DBSCAN**")
+        st.latex(
+            r"N_\epsilon(p)=\{q\in D\mid d(p,q)\leq\epsilon\}"
+        )
+
+        st.markdown("""
+        **Keterangan**
+
+        - Nε(p) = lingkungan titik p.
+        - p = titik observasi yang dianalisis.
+        - q = titik observasi lain.
+        - d(p,q) = jarak antara titik p dan q.
+        - ε = radius maksimum lingkungan.
+        - MinPts = jumlah minimum titik untuk membentuk core point.
+
+        **Jenis Titik DBSCAN**
+
+        - Core Point: titik yang memiliki minimal MinPts dalam radius ε.
+        - Border Point: titik yang berada dalam lingkungan core point,
+          tetapi tidak memenuhi syarat sebagai core point.
+        - Noise: titik yang tidak termasuk dalam cluster.
+
+        **Contoh Kasus**
+
+        Mengelompokkan kabupaten/kota berdasarkan kemiripan
+        indikator ekonomi dan sosial serta mengidentifikasi
+        wilayah yang memiliki karakteristik berbeda.
+        """)
+
 
 
 tampil_html("""

@@ -8,13 +8,24 @@ from core.config import ANGGOTA, DESKRIPSI_APP, NAMA_APP
 nama_app = html.escape(str(NAMA_APP))
 deskripsi = html.escape(str(DESKRIPSI_APP))
 
+algoritma_klasifikasi = daftar(KLASIFIKASI)
+algoritma_regresi = daftar(REGRESI)
+algoritma_clustering = daftar("clustering")
 
-def tampil_html(isi: str) -> None:
+
+def tampil_html(isi):
     st.html(isi)
 
 
-algoritma_klasifikasi = ", ".join(daftar(KLASIFIKASI))
-algoritma_regresi = ", ".join(daftar(REGRESI))
+def daftar_html(data):
+    if not data:
+        return "<p class='empty-text'>Belum ada algoritma aktif.</p>"
+
+    return "".join(
+        f"<span class='algorithm-chip'>{html.escape(str(item))}</span>"
+        for item in data
+    )
+
 
 anggota_html = ""
 
@@ -35,308 +46,365 @@ for i, anggota in enumerate(ANGGOTA, start=1):
     </div>
     """
 
+
 st.markdown("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --green-dark: #12382D;
+    --green-main: #205B47;
+    --green-light: #DDECE3;
+    --cream: #F5F3E9;
+    --gold: #E7C77A;
+    --text: #203D33;
+    --muted: #718078;
+}
 
 .block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
+    padding-top: 1.8rem;
+    padding-bottom: 4rem;
+    max-width: 1200px;
 }
 
 .bahlil-home {
-    color: #203D33;
-    font-family: "Inter", "Segoe UI", sans-serif;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
 }
 
 .bahlil-home h1,
 .bahlil-home h2,
 .bahlil-home h3,
 .bahlil-home p {
+    font-family: 'DM Sans', sans-serif;
     margin-top: 0;
 }
 
 .home-hero {
     position: relative;
     overflow: hidden;
-    min-height: 440px;
-    padding: 65px 58px;
-    border-radius: 26px;
+    min-height: 490px;
+    padding: 75px 65px;
+    border-radius: 30px;
     background:
-        radial-gradient(circle at 85% 35%, rgba(91, 190, 157, .28), transparent 28%),
-        linear-gradient(115deg, #173D32 0%, #205D4B 58%, #287C67 100%);
-    color: #F7F5E9;
+        radial-gradient(circle at 80% 35%, rgba(104, 192, 151, .25), transparent 28%),
+        radial-gradient(circle at 15% 100%, rgba(231, 199, 122, .12), transparent 35%),
+        linear-gradient(120deg, #12382D, #205B47 65%, #287B62);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin-bottom: 75px;
+    color: white;
+    isolation: isolate;
+    animation: fadeUp .9s ease both;
 }
 
-.hero-label {
-    color: #E6C77B;
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+}
+
+.hero-label,
+.section-eyebrow,
+.team-eyebrow {
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 3px;
     text-transform: uppercase;
-    margin-bottom: 24px;
+}
+
+.hero-label {
+    color: var(--gold);
+    margin-bottom: 25px;
 }
 
 .home-hero h1 {
-    color: #FFFFFF;
-    font-size: clamp(42px, 6vw, 76px);
-    font-weight: 800;
-    line-height: 1.03;
-    letter-spacing: -3px;
-    max-width: 690px;
-    margin-bottom: 22px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(46px, 7vw, 82px);
+    font-weight: 700;
+    letter-spacing: -4px;
+    line-height: 1.02;
+    color: white;
+    margin-bottom: 24px;
+}
+
+.hero-highlight {
+    color: var(--gold);
 }
 
 .home-hero p {
-    color: #DCECE3;
-    font-size: 16px;
-    line-height: 1.8;
+    color: #D9E9DF;
+    font-size: 15px;
+    line-height: 1.9;
     max-width: 570px;
+    margin-bottom: 0;
 }
 
 .hero-orbit {
     position: absolute;
     width: 390px;
     height: 390px;
-    right: 4%;
-    top: 8%;
-    border: 1px solid rgba(235, 239, 210, .22);
+    right: 5%;
+    top: 10%;
+    border: 1px solid rgba(255,255,255,.19);
     border-radius: 50%;
-    animation: orbit 18s linear infinite;
+    animation: orbit 25s linear infinite;
+    z-index: 1;
 }
 
 .hero-orbit::before,
 .hero-orbit::after {
     content: "";
     position: absolute;
-    border: 1px solid rgba(235, 239, 210, .22);
+    border: 1px solid rgba(255,255,255,.16);
     border-radius: 50%;
 }
 
 .hero-orbit::before {
-    inset: 45px;
+    inset: 48px;
 }
 
 .hero-orbit::after {
-    inset: 95px;
+    inset: 105px;
 }
 
 .hero-orbit-dot {
     position: absolute;
-    width: 13px;
-    height: 13px;
-    background: #E7C77A;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    top: 45px;
+    background: var(--gold);
+    top: 55px;
     left: 70px;
-    box-shadow: 0 0 25px #E7C77A;
+    box-shadow: 0 0 25px var(--gold);
 }
 
-@keyframes orbit {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+.hero-small-orbit {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #8BD3AC;
+    right: 90px;
+    bottom: 75px;
+    box-shadow: 0 0 20px #8BD3AC;
 }
 
-.home-section {
-    margin: 65px 0;
+.hero-bottom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+    color: #E7C77A;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-line {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.section-block {
+    margin-top: 85px;
+    margin-bottom: 35px;
+    animation: fadeUp .8s ease both;
 }
 
 .section-eyebrow {
     color: #39866D;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
+    margin-bottom: 15px;
 }
 
 .section-heading {
-    color: #203D33;
-    font-size: clamp(30px, 4vw, 46px);
+    font-family: 'Space Grotesk', sans-serif !important;
+    color: var(--text);
+    font-size: clamp(32px, 4.5vw, 49px);
+    font-weight: 700;
     line-height: 1.13;
-    letter-spacing: -1.5px;
-    font-weight: 800;
-    max-width: 720px;
+    letter-spacing: -2px;
+    max-width: 750px;
     margin-bottom: 18px;
 }
 
 .section-description {
-    color: #697A70;
+    color: var(--muted);
     font-size: 15px;
     line-height: 1.9;
     max-width: 720px;
 }
 
 .about-panel {
-    padding: 42px;
+    padding: 38px 42px;
     border-radius: 22px;
     background: #E9EFE7;
     border-left: 5px solid #39866D;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.about-panel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(32, 61, 51, .08);
 }
 
 .about-panel p {
     color: #52665A;
     font-size: 15px;
-    line-height: 1.9;
-    margin-bottom: 0;
+    line-height: 2;
+    margin: 0;
+}
+
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    padding: 22px;
+    border: 1px solid #E3EAE2;
+    border-radius: 17px;
+    background: #FFFFFF;
+}
+
+.stat-number {
+    color: #205B47;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+.stat-label {
+    color: #718078;
+    font-size: 11px;
+    margin-top: 5px;
 }
 
 .approach-panel {
     min-height: 320px;
-    padding: 32px;
-    border-radius: 22px;
+    padding: 30px;
+    border-radius: 23px;
     position: relative;
     overflow: hidden;
-    margin-bottom: 14px;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.approach-panel:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 35px rgba(32, 61, 51, .12);
 }
 
 .approach-supervised {
-    background: #DDECE3;
+    background: linear-gradient(145deg, #DDECE3, #C8E0D1);
 }
 
 .approach-unsupervised {
-    background: #F0E8D7;
+    background: linear-gradient(145deg, #F3EBD9, #E9DDBF);
 }
 
 .approach-number {
-    color: rgba(32, 61, 51, .20);
-    font-size: 66px;
-    font-weight: 800;
+    font-family: 'Space Grotesk', sans-serif;
+    color: rgba(32, 61, 51, .18);
+    font-size: 65px;
+    font-weight: 700;
     line-height: 1;
-    margin-bottom: 28px;
+    margin-bottom: 25px;
+}
+
+.approach-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
 }
 
 .approach-panel h3 {
+    font-family: 'Space Grotesk', sans-serif !important;
     color: #203D33;
     font-size: 25px;
-    font-weight: 800;
-    margin-bottom: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
 }
 
 .approach-panel p {
     color: #5C7064;
     font-size: 14px;
-    line-height: 1.8;
+    line-height: 1.85;
 }
 
 .approach-tag {
     display: inline-block;
-    padding: 8px 12px;
+    padding: 8px 13px;
     margin-top: 12px;
     border-radius: 30px;
-    background: rgba(255,255,255,.55);
+    background: rgba(255,255,255,.65);
     color: #356B56;
     font-size: 11px;
     font-weight: 700;
 }
 
-.data-visual {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 22px 0;
-    height: 32px;
+.algorithm-chip {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid #DDE8DF;
+    border-radius: 30px;
+    background: #F6F8F3;
+    color: #356B56;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 4px 4px 4px 0;
 }
 
-.data-visual span {
-    display: block;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #39866D;
-    animation: pulse 2s ease-in-out infinite alternate;
+.empty-text {
+    color: #718078;
+    font-size: 13px;
 }
 
-.data-visual span:nth-child(2n) {
-    width: 19px;
-    height: 19px;
-    background: #D4A84F;
-    animation-delay: .4s;
-}
-
-.data-visual span:nth-child(3n) {
-    animation-delay: .8s;
-}
-
-@keyframes pulse {
-    from {
-        transform: translateY(0);
-        opacity: .55;
-    }
-    to {
-        transform: translateY(-8px);
-        opacity: 1;
-    }
-}
-
-.workflow {
-    background: #1D493B;
-    color: #F7F5E9;
-    border-radius: 24px;
+.workflow-panel {
     padding: 42px;
-    margin: 70px 0;
+    border-radius: 25px;
+    background: #173F32;
+    color: white;
+    margin-top: 80px;
 }
 
-.workflow .section-eyebrow {
-    color: #E7C77A;
+.workflow-panel .section-eyebrow {
+    color: var(--gold);
 }
 
-.workflow .section-heading {
-    color: #FFFFFF;
+.workflow-panel .section-heading {
+    color: white;
 }
 
-.workflow-item {
-    border-top: 1px solid rgba(255,255,255,.22);
-    padding: 23px 0 10px;
-    min-height: 145px;
+.workflow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 23px 0;
+    border-top: 1px solid rgba(255,255,255,.17);
 }
 
 .workflow-number {
-    color: #E7C77A;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 13px;
+    color: var(--gold);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    min-width: 45px;
 }
 
-.workflow-item h3 {
-    color: #FFFFFF;
-    font-size: 19px;
-    font-weight: 750;
-    margin-bottom: 9px;
+.workflow-step h3 {
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 7px;
 }
 
-.workflow-item p {
+.workflow-step p {
     color: #C7D9CE;
     font-size: 13px;
-    line-height: 1.7;
-}
-
-@supports (animation-timeline: view()) {
-    .reveal {
-        animation: reveal-up linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 35%;
-    }
-
-    @keyframes reveal-up {
-        from {
-            opacity: 0;
-            transform: translateY(35px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-}
-
-div[data-testid="stPageLink"] a {
-    border-radius: 10px !important;
-    font-weight: 700 !important;
+    line-height: 1.8;
+    margin-bottom: 0;
 }
 
 .team-section {
@@ -344,27 +412,25 @@ div[data-testid="stPageLink"] a {
     overflow: hidden;
     background:
         radial-gradient(circle at 90% 10%, rgba(76, 153, 117, .22), transparent 30%),
-        linear-gradient(135deg, #173D32, #205642);
-    border-radius: 26px;
+        linear-gradient(135deg, #12382D, #205642);
+    border-radius: 28px;
     padding: 48px;
-    margin-top: 75px;
+    margin-top: 85px;
     color: #F7F5E9;
 }
 
 .team-eyebrow {
-    color: #E7C77A;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2.5px;
+    color: var(--gold);
     margin-bottom: 18px;
 }
 
 .team-title {
-    color: #FFFFFF;
-    font-size: clamp(32px, 4vw, 48px);
-    line-height: 1.12;
-    letter-spacing: -1.5px;
-    font-weight: 800;
+    font-family: 'Space Grotesk', sans-serif;
+    color: white;
+    font-size: clamp(35px, 5vw, 53px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+    font-weight: 700;
     max-width: 600px;
     margin-bottom: 15px;
 }
@@ -372,83 +438,84 @@ div[data-testid="stPageLink"] a {
 .team-description {
     color: #C7D9CE;
     font-size: 14px;
-    line-height: 1.8;
+    line-height: 1.9;
     max-width: 570px;
-    margin-bottom: 38px;
+    margin-bottom: 35px;
 }
 
 .team-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 13px;
 }
 
 .team-card {
-    position: relative;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 15px;
     min-width: 0;
-    padding: 20px;
-    border: 1px solid rgba(255,255,255,.13);
+    padding: 19px;
+    border: 1px solid rgba(255,255,255,.14);
     border-radius: 17px;
-    background: rgba(255,255,255,.075);
+    background: rgba(255,255,255,.07);
     transition: all .3s ease;
 }
 
 .team-card:hover {
-    background: rgba(255,255,255,.14);
-    border-color: rgba(231,199,122,.65);
     transform: translateY(-5px);
+    background: rgba(255,255,255,.15);
+    border-color: var(--gold);
 }
 
 .team-avatar {
-    width: 52px;
-    height: 52px;
-    min-width: 52px;
+    width: 49px;
+    height: 49px;
+    min-width: 49px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 15px;
     background: #E5EBD9;
     color: #205642;
-    font-size: 19px;
-    font-weight: 800;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
 }
 
 .team-info {
-    min-width: 0;
     flex: 1;
+    min-width: 0;
 }
 
 .team-name {
-    color: #FFFFFF;
-    font-size: 14px;
+    color: white;
+    font-size: 13px;
     font-weight: 800;
-    line-height: 1.5;
+    line-height: 1.6;
     overflow-wrap: anywhere;
 }
 
 .team-nim {
     color: #C7D9CE;
     font-size: 11px;
-    font-weight: 500;
-    letter-spacing: .5px;
     margin-top: 5px;
 }
 
 .team-role {
-    color: #E7C77A;
+    color: var(--gold);
     font-size: 10px;
     font-weight: 700;
-    margin-top: 7px;
+    margin-top: 6px;
 }
 
 .team-arrow {
-    color: #E7C77A;
-    font-size: 20px;
-    margin-left: auto;
-    align-self: flex-start;
+    color: var(--gold);
+    font-size: 21px;
+    transition: transform .3s ease;
+}
+
+.team-card:hover .team-arrow {
+    transform: translate(4px, -4px);
 }
 
 .team-footer {
@@ -456,22 +523,23 @@ div[data-testid="stPageLink"] a {
     justify-content: space-between;
     align-items: flex-end;
     gap: 20px;
-    margin-top: 55px;
+    margin-top: 48px;
     padding-top: 25px;
     border-top: 1px solid rgba(255,255,255,.2);
 }
 
 .team-brand {
-    color: #FFFFFF;
-    font-size: 35px;
-    font-weight: 850;
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
     letter-spacing: -2px;
 }
 
 .team-tagline {
-    color: #E7C77A;
+    color: var(--gold);
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 1.5px;
     margin-top: 5px;
 }
@@ -480,74 +548,115 @@ div[data-testid="stPageLink"] a {
     color: #C7D9CE;
     font-size: 11px;
     text-align: right;
+    line-height: 1.8;
+}
+
+div[data-testid="stPageLink"] a {
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    transition: all .25s ease !important;
+}
+
+div[data-testid="stPageLink"] a:hover {
+    transform: translateY(-2px);
+}
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 10px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 10px 10px 0 0;
+    font-weight: 700;
+}
+
+div[data-testid="stExpander"] {
+    border-radius: 13px;
+    border-color: #E0E9E1;
+    background: #FFFFFF;
+}
+
+@keyframes orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @media (max-width: 768px) {
+    .block-container {
+        padding-top: 1rem;
+    }
+
     .home-hero {
-        min-height: 390px;
-        padding: 38px 27px;
-        border-radius: 19px;
+        min-height: 420px;
+        padding: 40px 26px;
+        border-radius: 21px;
     }
 
     .home-hero h1 {
-        font-size: 43px;
-        letter-spacing: -2px;
+        font-size: 46px;
+        letter-spacing: -2.5px;
     }
 
     .home-hero p {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .hero-orbit {
-        width: 210px;
-        height: 210px;
-        right: -75px;
+        width: 220px;
+        height: 220px;
+        right: -85px;
         top: 20px;
-        opacity: .55;
+        opacity: .5;
     }
 
-    .about-panel,
-    .approach-panel,
-    .workflow {
-        padding: 25px;
+    .section-block {
+        margin-top: 60px;
     }
 
     .section-heading {
-        font-size: 32px;
+        font-size: 33px;
+        letter-spacing: -1px;
     }
 
-    .approach-panel {
-        min-height: 280px;
+    .about-panel {
+        padding: 25px;
+    }
+
+    .stat-row {
+        grid-template-columns: 1fr;
+    }
+
+    .workflow-panel {
+        padding: 27px 22px;
     }
 
     .team-section {
-        padding: 27px 21px;
-        border-radius: 20px;
+        padding: 29px 21px;
+        border-radius: 21px;
     }
 
     .team-grid {
         grid-template-columns: 1fr;
-        gap: 11px;
     }
 
     .team-card {
-        padding: 16px;
-    }
-
-    .team-avatar {
-        width: 45px;
-        height: 45px;
-        min-width: 45px;
-        font-size: 16px;
-    }
-
-    .team-name {
-        font-size: 13px;
+        padding: 15px;
     }
 
     .team-footer {
-        align-items: flex-start;
         flex-direction: column;
+        align-items: flex-start;
     }
 
     .team-year {
@@ -555,8 +664,17 @@ div[data-testid="stPageLink"] a {
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
 </style>
 """, unsafe_allow_html=True)
+
 
 tampil_html(f"""
 <div class="bahlil-home">
@@ -564,15 +682,26 @@ tampil_html(f"""
         <div class="hero-orbit">
             <div class="hero-orbit-dot"></div>
         </div>
+        <div class="hero-small-orbit"></div>
 
-        <div class="hero-label">MACHINE LEARNING PLATFORM</div>
+        <div class="hero-content">
+            <div class="hero-label">MACHINE LEARNING PLATFORM</div>
 
-        <h1>Temukan Makna<br>di Setiap Data.</h1>
+            <h1>
+                Temukan Makna<br>
+                <span class="hero-highlight">di Setiap Data.</span>
+            </h1>
 
-        <p>
-            Selamat datang di <b>{nama_app}</b>.
-            {deskripsi}
-        </p>
+            <p>
+                Selamat datang di <b>{nama_app}</b>.
+                {deskripsi}
+            </p>
+
+            <div class="hero-bottom">
+                <span class="hero-line"></span>
+                EXPLORE · ANALYZE · UNDERSTAND
+            </div>
+        </div>
     </section>
 </div>
 """)
@@ -583,10 +712,10 @@ st.page_link(
     icon=":material/arrow_forward:",
 )
 
-tampil_html("""
-<div class="bahlil-home home-section reveal">
 
-    <div class="section-eyebrow">01 — Mengenal BAHLIL</div>
+tampil_html("""
+<div class="bahlil-home section-block">
+    <div class="section-eyebrow">01 — MENGENAL BAHLIL</div>
 
     <div class="section-heading">
         Data bukan sekadar angka.
@@ -606,24 +735,38 @@ tampil_html("""
             yang baru mengenal machine learning.
         </p>
     </div>
-
 </div>
 """)
 
 tampil_html("""
-<div class="bahlil-home home-section reveal">
+<div class="bahlil-home stat-row">
+    <div class="stat-card">
+        <div class="stat-number">02</div>
+        <div class="stat-label">Pendekatan pembelajaran</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">03</div>
+        <div class="stat-label">Jenis tugas analisis</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Kemungkinan eksplorasi data</div>
+    </div>
+</div>
+""")
 
-    <div class="section-eyebrow">02 — Pendekatan Analisis</div>
+tampil_html("""
+<div class="bahlil-home section-block">
+    <div class="section-eyebrow">02 — PENDEKATAN ANALISIS</div>
 
     <div class="section-heading">
         Dua pendekatan.<br>Satu tujuan: memahami data.
     </div>
 
     <p class="section-description">
-        Pilih pendekatan machine learning sesuai tujuan analisis
-        dan karakteristik dataset yang digunakan.
+        Setiap dataset memiliki karakteristik dan tujuan analisis yang berbeda.
+        Kenali pendekatan yang dapat digunakan sebelum membangun model.
     </p>
-
 </div>
 """)
 
@@ -631,31 +774,17 @@ c1, c2 = st.columns(2, gap="medium")
 
 with c1:
     tampil_html("""
-    <div class="bahlil-home approach-panel approach-supervised reveal">
-
+    <div class="bahlil-home approach-panel approach-supervised">
         <div class="approach-number">01</div>
-
-        <div class="data-visual">
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-        </div>
-
+        <div class="approach-icon">◈</div>
         <h3>Supervised Learning</h3>
-
         <p>
-            Melatih model menggunakan data yang memiliki label atau
-            target untuk memprediksi kategori maupun nilai tertentu.
+            Melatih model menggunakan data yang memiliki label atau target
+            untuk memprediksi kategori maupun nilai tertentu.
         </p>
-
         <div class="approach-tag">Klasifikasi · Regresi</div>
-
     </div>
     """)
-
-    st.caption(
-        "Algoritma tersedia: "
-        + html.escape(algoritma_klasifikasi + ", " + algoritma_regresi)
-    )
 
     st.page_link(
         "pages/supervised.py",
@@ -665,28 +794,17 @@ with c1:
 
 with c2:
     tampil_html("""
-    <div class="bahlil-home approach-panel approach-unsupervised reveal">
-
+    <div class="bahlil-home approach-panel approach-unsupervised">
         <div class="approach-number">02</div>
-
-        <div class="data-visual">
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-        </div>
-
+        <div class="approach-icon">✳</div>
         <h3>Unsupervised Learning</h3>
-
         <p>
             Mengeksplorasi struktur dan pola tersembunyi dalam data
             tanpa memerlukan label atau variabel target.
         </p>
-
         <div class="approach-tag">Clustering · Eksplorasi Pola</div>
-
     </div>
     """)
-
-    st.caption("Pendekatan: Clustering dan eksplorasi pola data")
 
     st.page_link(
         "pages/unsupervised.py",
@@ -694,41 +812,83 @@ with c2:
         icon=":material/arrow_forward:",
     )
 
-tampil_html("""
-<div class="bahlil-home workflow reveal">
 
-    <div class="section-eyebrow">03 — Cara Kerja</div>
+tab_supervised, tab_unsupervised = st.tabs([
+    "Supervised Learning",
+    "Unsupervised Learning"
+])
+
+with tab_supervised:
+    st.markdown("#### Algoritma Supervised Learning")
+    st.write(
+        "BAHLIL menyediakan algoritma untuk dua jenis tugas berikut."
+    )
+
+    st.markdown("**Klasifikasi**")
+    tampil_html(daftar_html(algoritma_klasifikasi))
+
+    st.markdown("**Regresi**")
+    tampil_html(daftar_html(algoritma_regresi))
+
+with tab_unsupervised:
+    st.markdown("#### Algoritma Unsupervised Learning")
+    st.write(
+        "Algoritma clustering digunakan untuk menemukan kelompok "
+        "atau pola berdasarkan kemiripan karakteristik data."
+    )
+
+    tampil_html(daftar_html(algoritma_clustering))
+
+
+tampil_html("""
+<div class="bahlil-home workflow-panel">
+    <div class="section-eyebrow">03 — CARA KERJA</div>
 
     <div class="section-heading">
         Dari data mentah<br>menjadi insight.
     </div>
 
-    <div class="workflow-item">
-        <div class="workflow-number">STEP 01</div>
-        <h3>Unggah Data</h3>
-        <p>Masukkan dataset yang akan digunakan untuk analisis.</p>
+    <div class="workflow-step">
+        <div class="workflow-number">01</div>
+        <div>
+            <h3>Unggah Data</h3>
+            <p>Masukkan dataset berformat CSV yang akan digunakan untuk analisis.</p>
+        </div>
     </div>
 
-    <div class="workflow-item">
-        <div class="workflow-number">STEP 02</div>
-        <h3>Pilih Algoritma</h3>
-        <p>Tentukan pendekatan dan algoritma sesuai kebutuhan.</p>
+    <div class="workflow-step">
+        <div class="workflow-number">02</div>
+        <div>
+            <h3>Pilih Pendekatan dan Algoritma</h3>
+            <p>Tentukan jenis analisis, fitur, target, dan algoritma yang sesuai.</p>
+        </div>
     </div>
 
-    <div class="workflow-item">
-        <div class="workflow-number">STEP 03</div>
-        <h3>Jalankan Analisis</h3>
-        <p>Proses dataset dan bangun model machine learning.</p>
+    <div class="workflow-step">
+        <div class="workflow-number">03</div>
+        <div>
+            <h3>Jalankan Analisis</h3>
+            <p>Bangun model dan proses dataset menggunakan parameter yang dipilih.</p>
+        </div>
     </div>
 
-    <div class="workflow-item">
-        <div class="workflow-number">STEP 04</div>
-        <h3>Temukan Insight</h3>
-        <p>Evaluasi hasil model dan pahami informasi yang diperoleh.</p>
+    <div class="workflow-step">
+        <div class="workflow-number">04</div>
+        <div>
+            <h3>Evaluasi Hasil</h3>
+            <p>Pelajari metrik, visualisasi, dan hasil analisis yang diperoleh.</p>
+        </div>
     </div>
-
 </div>
 """)
+
+with st.expander("Lihat penjelasan setiap tahapan"):
+    st.markdown("""
+    - **Unggah Data:** pastikan dataset memiliki struktur kolom yang sesuai.
+    - **Pilih Algoritma:** sesuaikan metode dengan tujuan analisis.
+    - **Jalankan Analisis:** tentukan parameter dan lakukan pemodelan.
+    - **Evaluasi Hasil:** periksa performa model dan interpretasikan hasilnya.
+    """)
 
 st.page_link(
     "pages/upload.py",
@@ -736,20 +896,19 @@ st.page_link(
     icon=":material/arrow_forward:",
 )
 
-tampil_html("""
-<div class="bahlil-home home-section reveal">
 
-    <div class="section-eyebrow">04 — Hasil Analisis</div>
+tampil_html("""
+<div class="bahlil-home section-block">
+    <div class="section-eyebrow">04 — HASIL ANALISIS</div>
 
     <div class="section-heading">
         Hasil pemodelan dalam satu tempat.
     </div>
 
     <p class="section-description">
-        Lihat ringkasan proses analisis, evaluasi performa model,
-        visualisasi, dan hasil pengolahan data.
+        Hasil analisis dapat ditinjau kembali melalui ringkasan performa,
+        parameter model, tabel prediksi, dan hasil clustering.
     </p>
-
 </div>
 """)
 
@@ -759,9 +918,9 @@ st.page_link(
     icon=":material/analytics:",
 )
 
-tampil_html(f"""
-<div class="bahlil-home team-section reveal">
 
+tampil_html(f"""
+<div class="bahlil-home team-section">
     <div class="team-eyebrow">05 — DI BALIK BAHLIL</div>
 
     <div class="team-title">
@@ -781,10 +940,8 @@ tampil_html(f"""
     </div>
 
     <div class="team-footer">
-
         <div>
             <div class="team-brand">BAHLIL.</div>
-
             <div class="team-tagline">
                 BUILT TO EXPLORE. DESIGNED TO UNDERSTAND.
             </div>
@@ -794,8 +951,6 @@ tampil_html(f"""
             MACHINE LEARNING PLATFORM<br>
             2026
         </div>
-
     </div>
-
 </div>
 """)

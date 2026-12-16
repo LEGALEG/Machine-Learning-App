@@ -15,7 +15,7 @@ anggota_html = ""
 
 for i, anggota in enumerate(ANGGOTA, start=1):
     nama = html.escape(str(anggota.get("nama", "-")))
-    nim = html.escape(str(anggota.get("nim", anggota.get("NIM", "-"))))
+    nim = html.escape(str(anggota.get("NIM", "-")))
     nomor = str(i).zfill(2)
 
     anggota_html += f"""
@@ -32,6 +32,7 @@ for i, anggota in enumerate(ANGGOTA, start=1):
 
 st.markdown("""
 <style>
+
 .block-container {
     padding-top: 2rem;
     padding-bottom: 3rem;
@@ -256,8 +257,14 @@ st.markdown("""
 }
 
 @keyframes pulse {
-    from { transform: translateY(0); opacity: .55; }
-    to { transform: translateY(-8px); opacity: 1; }
+    from {
+        transform: translateY(0);
+        opacity: .55;
+    }
+    to {
+        transform: translateY(-8px);
+        opacity: 1;
+    }
 }
 
 .workflow {
@@ -326,8 +333,6 @@ div[data-testid="stPageLink"] a {
     border-radius: 10px !important;
     font-weight: 700 !important;
 }
-
-/* CREDIT SECTION */
 
 .team-section {
     position: relative;
@@ -544,6 +549,7 @@ div[data-testid="stPageLink"] a {
         text-align: left;
     }
 }
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -553,8 +559,11 @@ st.markdown(f"""
         <div class="hero-orbit">
             <div class="hero-orbit-dot"></div>
         </div>
+
         <div class="hero-label">MACHINE LEARNING PLATFORM</div>
+
         <h1>Temukan Makna<br>di Setiap Data.</h1>
+
         <p>
             Selamat datang di <b>{nama_app}</b>.
             {deskripsi}
@@ -571,11 +580,14 @@ st.page_link(
 
 st.markdown("""
 <div class="bahlil-home home-section reveal">
+
     <div class="section-eyebrow">01 — Mengenal BAHLIL</div>
+
     <div class="section-heading">
         Data bukan sekadar angka.
         Di dalamnya ada pola, cerita, dan peluang.
     </div>
+
     <div class="about-panel">
         <p>
             BAHLIL merupakan platform pembelajaran dan penerapan
@@ -589,19 +601,24 @@ st.markdown("""
             yang baru mengenal machine learning.
         </p>
     </div>
+
 </div>
 """, unsafe_allow_html=True)
 
 st.markdown("""
 <div class="bahlil-home home-section reveal">
+
     <div class="section-eyebrow">02 — Pendekatan Analisis</div>
+
     <div class="section-heading">
         Dua pendekatan.<br>Satu tujuan: memahami data.
     </div>
+
     <p class="section-description">
         Pilih pendekatan machine learning sesuai tujuan analisis
         dan karakteristik dataset yang digunakan.
     </p>
+
 </div>
 """, unsafe_allow_html=True)
 
@@ -610,17 +627,23 @@ c1, c2 = st.columns(2, gap="medium")
 with c1:
     st.markdown("""
     <div class="bahlil-home approach-panel approach-supervised reveal">
+
         <div class="approach-number">01</div>
+
         <div class="data-visual">
             <span></span><span></span><span></span>
             <span></span><span></span><span></span>
         </div>
+
         <h3>Supervised Learning</h3>
+
         <p>
             Melatih model menggunakan data yang memiliki label atau
             target untuk memprediksi kategori maupun nilai tertentu.
         </p>
+
         <div class="approach-tag">Klasifikasi · Regresi</div>
+
     </div>
     """, unsafe_allow_html=True)
 
@@ -638,17 +661,23 @@ with c1:
 with c2:
     st.markdown("""
     <div class="bahlil-home approach-panel approach-unsupervised reveal">
+
         <div class="approach-number">02</div>
+
         <div class="data-visual">
             <span></span><span></span><span></span>
             <span></span><span></span><span></span>
         </div>
+
         <h3>Unsupervised Learning</h3>
+
         <p>
             Mengeksplorasi struktur dan pola tersembunyi dalam data
             tanpa memerlukan label atau variabel target.
         </p>
+
         <div class="approach-tag">Clustering · Eksplorasi Pola</div>
+
     </div>
     """, unsafe_allow_html=True)
 
@@ -662,30 +691,37 @@ with c2:
 
 st.markdown("""
 <div class="bahlil-home workflow reveal">
+
     <div class="section-eyebrow">03 — Cara Kerja</div>
+
     <div class="section-heading">
         Dari data mentah<br>menjadi insight.
     </div>
+
     <div class="workflow-item">
         <div class="workflow-number">STEP 01</div>
         <h3>Unggah Data</h3>
         <p>Masukkan dataset yang akan digunakan untuk analisis.</p>
     </div>
+
     <div class="workflow-item">
         <div class="workflow-number">STEP 02</div>
         <h3>Pilih Algoritma</h3>
         <p>Tentukan pendekatan dan algoritma sesuai kebutuhan.</p>
     </div>
+
     <div class="workflow-item">
         <div class="workflow-number">STEP 03</div>
         <h3>Jalankan Analisis</h3>
         <p>Proses dataset dan bangun model machine learning.</p>
     </div>
+
     <div class="workflow-item">
         <div class="workflow-number">STEP 04</div>
         <h3>Temukan Insight</h3>
         <p>Evaluasi hasil model dan pahami informasi yang diperoleh.</p>
     </div>
+
 </div>
 """, unsafe_allow_html=True)
 
@@ -697,14 +733,18 @@ st.page_link(
 
 st.markdown("""
 <div class="bahlil-home home-section reveal">
+
     <div class="section-eyebrow">04 — Hasil Analisis</div>
+
     <div class="section-heading">
         Hasil pemodelan dalam satu tempat.
     </div>
+
     <p class="section-description">
         Lihat ringkasan proses analisis, evaluasi performa model,
         visualisasi, dan hasil pengolahan data.
     </p>
+
 </div>
 """, unsafe_allow_html=True)
 
@@ -716,6 +756,7 @@ st.page_link(
 
 st.markdown(f"""
 <div class="bahlil-home team-section reveal">
+
     <div class="team-eyebrow">05 — DI BALIK BAHLIL</div>
 
     <div class="team-title">
@@ -735,8 +776,10 @@ st.markdown(f"""
     </div>
 
     <div class="team-footer">
+
         <div>
             <div class="team-brand">BAHLIL.</div>
+
             <div class="team-tagline">
                 BUILT TO EXPLORE. DESIGNED TO UNDERSTAND.
             </div>
@@ -746,6 +789,8 @@ st.markdown(f"""
             MACHINE LEARNING PLATFORM<br>
             2026
         </div>
+
     </div>
+
 </div>
 """, unsafe_allow_html=True)

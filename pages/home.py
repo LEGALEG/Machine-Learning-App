@@ -551,14 +551,42 @@ st.markdown("""
     line-height: 1.8;
 }
 
+div[data-testid="stPageLink"] {
+    margin-top: 1.2rem;
+    margin-bottom: 1rem;
+}
+
 div[data-testid="stPageLink"] a {
-    border-radius: 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 14px 26px !important;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, #205B47, #287B62) !important;
+    border: 1.5px solid #39866D !important;
+    box-shadow: 0 8px 22px rgba(32, 91, 71, 0.22) !important;
     font-weight: 700 !important;
-    transition: all .25s ease !important;
+    transition: all 0.25s ease !important;
+    text-decoration: none !important;
+}
+
+div[data-testid="stPageLink"] a p,
+div[data-testid="stPageLink"] a span {
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
 }
 
 div[data-testid="stPageLink"] a:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px) !important;
+    background: linear-gradient(135deg, #12382D, #205B47) !important;
+    border-color: #12382D !important;
+    box-shadow: 0 12px 26px rgba(18, 56, 45, 0.3) !important;
+}
+
+div[data-testid="stPageLink"] a:hover p,
+div[data-testid="stPageLink"] a:hover span {
+    color: #FFFFFF !important;
 }
 
 .stTabs [data-baseweb="tab-list"] {

@@ -1,6 +1,5 @@
-import html
-import re
 
+import html
 import streamlit as st
 
 from core.algorithms import KLASIFIKASI, REGRESI, daftar
@@ -11,13 +10,7 @@ deskripsi = html.escape(str(DESKRIPSI_APP))
 
 
 def tampil_html(isi: str) -> None:
-    """Render HTML lewat st.markdown tanpa jadi code block.
-
-    Markdown menganggap baris berindentasi 4+ spasi (setelah baris kosong)
-    sebagai kode. Jadi indentasi dan baris kosong dibuang dulu, lalu HTML
-    dirender sebagai satu blok rapat.
-    """
-    st.markdown(re.sub(r"\s*\n\s*", " ", isi.strip()), unsafe_allow_html=True)
+    st.html(isi)
 
 
 algoritma_klasifikasi = ", ".join(daftar(KLASIFIKASI))

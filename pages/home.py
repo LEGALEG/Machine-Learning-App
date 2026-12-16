@@ -852,11 +852,114 @@ with tab_supervised:
         "BAHLIL menyediakan algoritma untuk dua jenis tugas berikut."
     )
 
-    st.markdown("**Klasifikasi**")
-    tampil_html(daftar_html(algoritma_klasifikasi))
+    
+st.markdown("**Klasifikasi**")
 
-    st.markdown("**Regresi**")
-    tampil_html(daftar_html(algoritma_regresi))
+if "algoritma_home_aktif" not in st.session_state:
+    st.session_state.algoritma_home_aktif = None
+
+if st.button(
+    "SVM (SVC)  ▾" if st.session_state.algoritma_home_aktif == "svc" else "SVM (SVC)  +",
+    key="home_buka_svc",
+    use_container_width=True
+):
+    st.session_state.algoritma_home_aktif = (
+        None if st.session_state.algoritma_home_aktif == "svc" else "svc"
+    )
+
+if st.session_state.algoritma_home_aktif == "svc":
+    st.markdown("""
+    ### Support Vector Machine (SVC)
+
+    **Pengertian**
+
+    SVM (Support Vector Classification) merupakan algoritma klasifikasi
+    yang digunakan untuk memisahkan data ke dalam kelompok atau kelas.
+
+    **Cara Kerja**
+    - Menentukan hyperplane sebagai batas pemisah kelas.
+    - Menentukan margin terbesar.
+    - Mengidentifikasi support vector.
+    - Mengklasifikasikan data baru.
+
+    **Contoh Kasus**
+
+    Mengklasifikasikan mahasiswa berdasarkan jam belajar
+    dan nilai ujian menjadi dua kategori.
+    """)
+
+    # Masukkan kode simulasi SVC di sini
+
+st.markdown("**Regresi**")
+
+if st.button(
+    "Regresi Polinomial  ▾" if st.session_state.algoritma_home_aktif == "poly" else "Regresi Polinomial  +",
+    key="home_buka_poly",
+    use_container_width=True
+):
+    st.session_state.algoritma_home_aktif = (
+        None if st.session_state.algoritma_home_aktif == "poly" else "poly"
+    )
+
+if st.session_state.algoritma_home_aktif == "poly":
+    st.markdown(r"""
+    ### Regresi Polinomial
+
+    **Pengertian**
+
+    Regresi Polinomial merupakan metode regresi untuk menggambarkan
+    hubungan variabel X dan Y yang membentuk pola nonlinier.
+
+    **Persamaan Model**
+
+    \[
+    \hat{Y}=b_0+b_1X+b_2X^2+\cdots+b_kX^k
+    \]
+
+    **Cara Kerja**
+    - Membentuk variabel pangkat X.
+    - Mengestimasi koefisien regresi.
+    - Membentuk kurva prediksi.
+    - Mengevaluasi kesesuaian model.
+
+    **Contoh Kasus**
+
+    Memprediksi nilai ujian mahasiswa berdasarkan jam belajar.
+    """)
+
+    # Masukkan kode simulasi Regresi Polinomial di sini
+
+if st.button(
+    "SVM (SVR)  ▾" if st.session_state.algoritma_home_aktif == "svr" else "SVM (SVR)  +",
+    key="home_buka_svr",
+    use_container_width=True
+):
+    st.session_state.algoritma_home_aktif = (
+        None if st.session_state.algoritma_home_aktif == "svr" else "svr"
+    )
+
+if st.session_state.algoritma_home_aktif == "svr":
+    st.markdown(r"""
+    ### Support Vector Regression (SVR)
+
+    **Pengertian**
+
+    SVR merupakan pengembangan Support Vector Machine
+    yang digunakan untuk memprediksi nilai numerik.
+
+    **Cara Kerja**
+    - Menentukan fungsi regresi.
+    - Membentuk epsilon-tube.
+    - Mengidentifikasi support vector.
+    - Mengoptimalkan kesalahan prediksi.
+
+    **Contoh Kasus**
+
+    Memprediksi penjualan berdasarkan biaya promosi.
+    """)
+
+    # Masukkan kode simulasi SVR di sini
+
 
 with tab_unsupervised:
     st.markdown("#### Algoritma Unsupervised Learning")

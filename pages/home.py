@@ -1,5 +1,6 @@
-
 import html
+import re
+
 import streamlit as st
 
 from core.algorithms import KLASIFIKASI, REGRESI, daftar
@@ -7,6 +8,17 @@ from core.config import ANGGOTA, DESKRIPSI_APP, NAMA_APP
 
 nama_app = html.escape(str(NAMA_APP))
 deskripsi = html.escape(str(DESKRIPSI_APP))
+
+
+def tampil_html(isi: str) -> None:
+    """Render HTML lewat st.markdown tanpa jadi code block.
+
+    Markdown menganggap baris berindentasi 4+ spasi (setelah baris kosong)
+    sebagai kode. Jadi indentasi dan baris kosong dibuang dulu, lalu HTML
+    dirender sebagai satu blok rapat.
+    """
+    st.markdown(re.sub(r"\s*\n\s*", " ", isi.strip()), unsafe_allow_html=True)
+
 
 algoritma_klasifikasi = ", ".join(daftar(KLASIFIKASI))
 algoritma_regresi = ", ".join(daftar(REGRESI))
@@ -553,7 +565,7 @@ div[data-testid="stPageLink"] a {
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown(f"""
+tampil_html(f"""
 <div class="bahlil-home">
     <section class="home-hero">
         <div class="hero-orbit">
@@ -570,7 +582,7 @@ st.markdown(f"""
         </p>
     </section>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 st.page_link(
     "pages/upload.py",
@@ -578,7 +590,7 @@ st.page_link(
     icon=":material/arrow_forward:",
 )
 
-st.markdown("""
+tampil_html("""
 <div class="bahlil-home home-section reveal">
 
     <div class="section-eyebrow">01 — Mengenal BAHLIL</div>
@@ -603,9 +615,9 @@ st.markdown("""
     </div>
 
 </div>
-""", unsafe_allow_html=True)
+""")
 
-st.markdown("""
+tampil_html("""
 <div class="bahlil-home home-section reveal">
 
     <div class="section-eyebrow">02 — Pendekatan Analisis</div>
@@ -620,12 +632,12 @@ st.markdown("""
     </p>
 
 </div>
-""", unsafe_allow_html=True)
+""")
 
 c1, c2 = st.columns(2, gap="medium")
 
 with c1:
-    st.markdown("""
+    tampil_html("""
     <div class="bahlil-home approach-panel approach-supervised reveal">
 
         <div class="approach-number">01</div>
@@ -645,7 +657,7 @@ with c1:
         <div class="approach-tag">Klasifikasi · Regresi</div>
 
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     st.caption(
         "Algoritma tersedia: "
@@ -659,7 +671,7 @@ with c1:
     )
 
 with c2:
-    st.markdown("""
+    tampil_html("""
     <div class="bahlil-home approach-panel approach-unsupervised reveal">
 
         <div class="approach-number">02</div>
@@ -679,7 +691,7 @@ with c2:
         <div class="approach-tag">Clustering · Eksplorasi Pola</div>
 
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     st.caption("Pendekatan: Clustering dan eksplorasi pola data")
 
@@ -689,7 +701,7 @@ with c2:
         icon=":material/arrow_forward:",
     )
 
-st.markdown("""
+tampil_html("""
 <div class="bahlil-home workflow reveal">
 
     <div class="section-eyebrow">03 — Cara Kerja</div>
@@ -723,7 +735,7 @@ st.markdown("""
     </div>
 
 </div>
-""", unsafe_allow_html=True)
+""")
 
 st.page_link(
     "pages/upload.py",
@@ -731,7 +743,7 @@ st.page_link(
     icon=":material/arrow_forward:",
 )
 
-st.markdown("""
+tampil_html("""
 <div class="bahlil-home home-section reveal">
 
     <div class="section-eyebrow">04 — Hasil Analisis</div>
@@ -746,7 +758,7 @@ st.markdown("""
     </p>
 
 </div>
-""", unsafe_allow_html=True)
+""")
 
 st.page_link(
     "pages/results.py",
@@ -754,7 +766,7 @@ st.page_link(
     icon=":material/analytics:",
 )
 
-st.markdown(f"""
+tampil_html(f"""
 <div class="bahlil-home team-section reveal">
 
     <div class="team-eyebrow">05 — DI BALIK BAHLIL</div>
@@ -793,4 +805,4 @@ st.markdown(f"""
     </div>
 
 </div>
-""", unsafe_allow_html=True)
+""")

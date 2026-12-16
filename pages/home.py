@@ -11,6 +11,29 @@ deskripsi = html.escape(str(DESKRIPSI_APP))
 algoritma_klasifikasi = ", ".join(daftar(KLASIFIKASI))
 algoritma_regresi = ", ".join(daftar(REGRESI))
 
+anggota_html = ""
+
+for i, anggota in enumerate(ANGGOTA, start=1):
+    nama = html.escape(str(anggota.get("nama", "-")))
+    nim = html.escape(str(anggota.get("nim", "-")))
+    peran = html.escape(str(anggota.get("peran", "")))
+
+    nomor = str(i).zfill(2)
+
+    anggota_html += f"""
+    <div class="team-card">
+        <div class="team-avatar">
+            <span>{nomor}</span>
+        </div>
+        <div class="team-info">
+            <div class="team-name">{nama}</div>
+            <div class="team-nim">{nim}</div>
+            {"<div class='team-role'>" + peran + "</div>" if peran else ""}
+        </div>
+        <div class="team-arrow">↗</div>
+    </div>
+    """
+
 st.markdown("""
 <style>
 .block-container {
@@ -284,42 +307,6 @@ st.markdown("""
     line-height: 1.7;
 }
 
-.credit-area {
-    background: #E9EFE7;
-    border-radius: 24px;
-    padding: 38px;
-    margin-top: 70px;
-}
-
-.credit-member {
-    padding: 17px 0;
-    border-bottom: 1px solid #D2DED4;
-}
-
-.credit-member:last-child {
-    border-bottom: none;
-}
-
-.credit-name {
-    color: #203D33;
-    font-weight: 800;
-    font-size: 15px;
-}
-
-.credit-detail {
-    color: #718077;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-.credit-footer {
-    color: #8A978D;
-    text-align: center;
-    font-size: 11px;
-    letter-spacing: 1px;
-    padding: 30px 0 5px;
-}
-
 @supports (animation-timeline: view()) {
     .reveal {
         animation: reveal-up linear both;
@@ -342,6 +329,147 @@ st.markdown("""
 div[data-testid="stPageLink"] a {
     border-radius: 10px !important;
     font-weight: 700 !important;
+}
+
+/* TEAM SECTION */
+
+.team-section {
+    background:
+        radial-gradient(circle at 90% 10%, rgba(76, 153, 117, .22), transparent 30%),
+        linear-gradient(135deg, #173D32, #205642);
+    border-radius: 26px;
+    padding: 48px;
+    margin-top: 75px;
+    color: #F7F5E9;
+    overflow: hidden;
+}
+
+.team-eyebrow {
+    color: #E7C77A;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 18px;
+}
+
+.team-title {
+    color: #FFFFFF;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    font-weight: 800;
+    max-width: 600px;
+    margin-bottom: 15px;
+}
+
+.team-description {
+    color: #C7D9CE;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 570px;
+    margin-bottom: 38px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.team-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 17px;
+    background: rgba(255,255,255,.075);
+    transition: all .3s ease;
+}
+
+.team-card:hover {
+    background: rgba(255,255,255,.14);
+    border-color: rgba(231,199,122,.65);
+    transform: translateY(-5px);
+}
+
+.team-avatar {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #E5EBD9;
+    color: #205642;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.team-info {
+    min-width: 0;
+}
+
+.team-name {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.team-nim {
+    color: #C7D9CE;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.team-role {
+    color: #E7C77A;
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 7px;
+}
+
+.team-arrow {
+    color: #E7C77A;
+    font-size: 20px;
+    margin-left: auto;
+    align-self: flex-start;
+}
+
+.team-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-top: 55px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,.2);
+}
+
+.team-brand {
+    color: #FFFFFF;
+    font-size: 35px;
+    font-weight: 850;
+    letter-spacing: -2px;
+}
+
+.team-tagline {
+    color: #E7C77A;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+.team-year {
+    color: #C7D9CE;
+    font-size: 11px;
+    text-align: right;
 }
 
 @media (max-width: 768px) {
@@ -370,8 +498,7 @@ div[data-testid="stPageLink"] a {
 
     .about-panel,
     .approach-panel,
-    .workflow,
-    .credit-area {
+    .workflow {
         padding: 25px;
     }
 
@@ -381,6 +508,29 @@ div[data-testid="stPageLink"] a {
 
     .approach-panel {
         min-height: 280px;
+    }
+
+    .team-section {
+        padding: 27px 21px;
+        border-radius: 20px;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .team-card {
+        padding: 16px;
+    }
+
+    .team-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .team-year {
+        text-align: left;
     }
 }
 </style>
@@ -553,40 +703,42 @@ st.page_link(
     icon=":material/analytics:",
 )
 
-anggota_html = ""
-
-for anggota in ANGGOTA:
-    nama = html.escape(str(anggota.get("nama", "-")))
-    nim = html.escape(str(anggota.get("nim", "-")))
-    peran = html.escape(str(anggota.get("peran", "")))
-
-    anggota_html += f"""
-    <div class="credit-member">
-        <div class="credit-name">{nama}</div>
-        <div class="credit-detail">
-            {nim} {"· " + peran if peran else ""}
-        </div>
-    </div>
-    """
-
 st.markdown(f"""
-<div class="bahlil-home credit-area reveal">
-    <div class="section-eyebrow">05 — Di Balik BAHLIL</div>
-    <div class="section-heading">
-        Dibangun melalui kolaborasi.
+<div class="bahlil-home team-section reveal">
+
+    <div class="team-eyebrow">
+        05 — THE PEOPLE BEHIND BAHLIL
     </div>
-    <p class="section-description">
-        Platform ini dikembangkan sebagai bagian dari proyek
-        pembelajaran Machine Learning.
-    </p>
-    <div style="margin-top: 30px;">
+
+    <div class="team-title">
+        Sebuah karya,<br>
+        dibangun bersama.
+    </div>
+
+    <div class="team-description">
+        BAHLIL lahir dari kolaborasi, eksplorasi data,
+        dan semangat untuk memahami machine learning.
+        Setiap proses merupakan bagian dari perjalanan
+        belajar dan berkarya bersama.
+    </div>
+
+    <div class="team-grid">
         {anggota_html}
     </div>
-</div>
 
-<div class="bahlil-home credit-footer">
-    BAHLIL · MACHINE LEARNING PLATFORM
-    <br>
-    BUILT WITH DATA, LEARNING, AND COLLABORATION.
+    <div class="team-footer">
+        <div>
+            <div class="team-brand">BAHLIL.</div>
+            <div class="team-tagline">
+                BUILT TO EXPLORE. DESIGNED TO UNDERSTAND.
+            </div>
+        </div>
+
+        <div class="team-year">
+            MACHINE LEARNING PLATFORM<br>
+            2026
+        </div>
+    </div>
+
 </div>
 """, unsafe_allow_html=True)

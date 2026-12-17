@@ -67,7 +67,7 @@ if jalan:
     elif tugas == KLASIFIKASI and y.nunique() < 2:
         pesan = "Target klasifikasi harus punya minimal 2 kelas."
     elif tugas == KLASIFIKASI and y.nunique() > 50:
-        pesan = (f"Target punya {y.nunique()} kelas unik. Apakah ini seharusnya regresi?")
+        pesan = (f"Target punya {y.nunique()} kelas unik. Disarankan menggunakan regresi karena jumlah kelas terlalu banyak.")
     cek = ALGORITMA[algo].get("cek")
     if pesan is None and cek is not None:
         # Estimasi jumlah fitur setelah one-hot encoding.

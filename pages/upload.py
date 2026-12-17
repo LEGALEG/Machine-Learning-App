@@ -97,7 +97,7 @@ if df is not None:
             kolom_numerik
         )
 
-        tab1, tab2 = st.tabs(["Histogram", "Boxplot"])
+        tab1, tab2 = st.tabs(["Diagram Batang", "Boxplot"])
 
         with tab1:
             fig = px.histogram(
@@ -137,9 +137,9 @@ if df is not None:
         with tab2:
             fig = px.box(
                 df,
-                x=kolom,
+                y=kolom,
                 points="outliers",
-                orientation="h",
+                orientation="v",
                 title=f"Boxplot {kolom}",
                 template="plotly_white"
             )
@@ -149,8 +149,8 @@ if df is not None:
                 line=dict(color="#198754", width=2),
                 marker=dict(
                     color="#198754",
-                    size=7,
-                    opacity=0.7
+                    size=2,
+                    opacity=0.2
                 )
             )
 
@@ -160,15 +160,15 @@ if df is not None:
                     x=0.02,
                     font=dict(size=18, color="#263238")
                 ),
-                xaxis_title=kolom,
-                yaxis_title="",
+                xaxis_title="",
+                yaxis_title=kolom,
                 font=dict(family="Arial", size=12, color="#455A64"),
                 margin=dict(l=40, r=30, t=65, b=50),
                 showlegend=False
             )
 
-            fig.update_xaxes(showgrid=True, gridcolor="#EAEAEA", zeroline=False)
-            fig.update_yaxes(showgrid=False, showticklabels=False)
+            fig.update_xaxes(showgrid=False, showticklabels=False, zeroline=False)
+            fig.update_yaxes(showgrid=True, gridcolor="#EAEAEA", zeroline=False)
 
             st.plotly_chart(fig, width="stretch")
 

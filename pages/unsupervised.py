@@ -86,10 +86,42 @@ with kanan:
         st.stop()
 
     st.markdown(f"**{h['algoritma']}** · {len(h['fitur'])} fitur")
-    kolom = st.columns(len(h["metrik"]))
 
-    for k, (nama, nilai) in zip(kolom, h["metrik"].items()):
-        k.metric(nama, f"{nilai:.4f}" if isinstance(nilai, float) else nilai)
+    # Tampilkan metrik
+    daftar_metrik = list(h["metrik"].items())
+    for i in range(0, len(daftar_metrik), 3):
+        baris = daftar_metrik[i:i + 3]
+        kolom = st.columns(3)
+        for k, (nama, nilai) in zip(kolom, baris):
+            teks_nilai = f"{nilai:.4f}" if isinstance(nilai, float) else f"{nilai}"
+            k.markdown(
+                f"""
+                <div style="
+                    background-color: #FFFFFF;
+                    border: 1.5px solid #C6DED4;
+                    border-top: 4px solid #234E43;
+                    border-radius: 14px;
+                    padding: 14px 16px;
+                    margin-bottom: 12px;
+                    box-shadow: 0 4px 12px rgba(35, 78, 67, 0.08);
+                ">
+                    <div style="
+                        color: #5C6F66;
+                        font-size: 13px;
+                        font-weight: 600;
+                        margin-bottom: 6px;
+                        line-height: 1.3;
+                    ">{nama}</div>
+                    <div style="
+                        color: #234E43;
+                        font-size: 26px;
+                        font-weight: 800;
+                        line-height: 1.2;
+                    ">{teks_nilai}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
     st.caption(
         "Silhouette, Davies-Bouldin, dan Calinski-Harabasz dihitung tanpa titik noise. "
@@ -97,9 +129,9 @@ with kanan:
         "untuk metode berbasis kepadatan seperti DBSCAN dan Mean Shift."
     )
 
-    # INTERPRETASI HASIL CLUSTERING
-    with st.container(border=True):
-        st.markdown("### Interpretasi Hasil Clustering")
+    # INTERPRETASI HASIL CLUSTERING 
+    with st.expander("Lihat Interpretasi Hasil Clustering", expanded=False):
+
 
         metrik = h["metrik"]
         n_cluster = metrik["Jumlah cluster"]

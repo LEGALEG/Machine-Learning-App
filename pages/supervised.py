@@ -125,13 +125,47 @@ with kanan:
 
     st.markdown(f"**{h['algoritma']}** · {h['tugas']} · target `{h['target']}` · "
                 f"{h['n_latih']} data latih, {h['n_uji']} data uji")
-    kolom = st.columns(len(h["metrik"]))
-    for k, (nama, nilai) in zip(kolom, h["metrik"].items()):
-        k.metric(nama, f"{nilai:.4f}")
-    
-    # Interpretasi Hasil Model
-    with st.container(border=True):
-        st.markdown("### Interpretasi Hasil")
+
+    # Tampilkan metrik 2 kolom utk Klasifikasi, 3 utk Regresi
+    daftar_metrik = list(h["metrik"].items())
+    per_baris = 2 if len(daftar_metrik) == 4 else 3
+    for i in range(0, len(daftar_metrik), per_baris):
+        baris = daftar_metrik[i:i + per_baris]
+        kolom = st.columns(per_baris)
+        for k, (nama, nilai) in zip(kolom, baris):
+            teks_nilai = f"{nilai:.4f}" if isinstance(nilai, float) else f"{nilai}"
+            k.markdown(
+                f"""
+                <div style="
+                    background-color: #FFFFFF;
+                    border: 1.5px solid #C6DED4;
+                    border-top: 4px solid #234E43;
+                    border-radius: 14px;
+                    padding: 14px 16px;
+                    margin-bottom: 12px;
+                    box-shadow: 0 4px 12px rgba(35, 78, 67, 0.08);
+                ">
+                    <div style="
+                        color: #5C6F66;
+                        font-size: 13px;
+                        font-weight: 600;
+                        margin-bottom: 6px;
+                        line-height: 1.3;
+                    ">{nama}</div>
+                    <div style="
+                        color: #234E43;
+                        font-size: 26px;
+                        font-weight: 800;
+                        line-height: 1.2;
+                    ">{teks_nilai}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    # Interpretasi Hasil Model 
+    with st.expander("Lihat Interpretasi Hasil", expanded=False):
+
 
         if h["tugas"] == REGRESI:
             mae = h["metrik"]["MAE"]

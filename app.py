@@ -15,18 +15,17 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-
-/* BACKGROUND SELURUH HALAMAN */
+/* Background */
 .stApp {
     background-color: #F5F7F2;
 }
 
-/* SIDEBAR HIJAU TUA */
+/* Sidebar */
 [data-testid="stSidebar"] {
     background-color: #234E43 !important;
 }
 
-/* PANAH SIDEBAR PUTIH */
+/* Panah Sidebar */
 [data-testid="stSidebarCollapseButton"],
 [data-testid="stSidebarCollapseButton"] *,
 [data-testid="stSidebarExpandButton"],
@@ -36,7 +35,7 @@ st.markdown("""
     stroke: #FFFFFF !important;
 }
 
-/* HOVER PANAH */
+/* Hover Panah */
 [data-testid="stSidebarCollapseButton"]:hover *,
 [data-testid="stSidebarExpandButton"]:hover * {
     color: #E7C77A !important;
@@ -44,7 +43,7 @@ st.markdown("""
     stroke: #E7C77A !important;
 }
 
-/* MENU BELUM AKTIF */
+/* Menu Belum Aktif */
 [data-testid="stSidebar"] a {
     color: #F5F7F2 !important;
     background-color: transparent !important;
@@ -53,34 +52,34 @@ st.markdown("""
     font-weight: 600;
 }
 
-/* IKON MENU BELUM AKTIF */
+/* Ikon Menu Belum Aktif */
 [data-testid="stSidebar"] a:not([aria-current="page"]) * {
     color: #F5F7F2 !important;
 }
 
-/* MENU AKTIF */
+/* Menu Aktif */
 [data-testid="stSidebar"] a[aria-current="page"] {
     background-color: #E7C77A !important;
     color: #234E43 !important;
     font-weight: 700;
 }
 
-/* TULISAN DAN IKON MENU AKTIF */
+/* Tulisan dan Ikon Menu Belum Aktif */
 [data-testid="stSidebar"] a[aria-current="page"] * {
     color: #234E43 !important;
 }
 
-/* JUDUL HALAMAN */
+/* Judul Halaman */
 h1, h2, h3 {
     color: #263D33;
 }
 
-/* CAPTION */
+/* Caption */
 .stCaption {
     color: #78877D;
 }
 
-/* TOMBOL */
+/* Tombol */
 .stButton > button,
 .stDownloadButton > button {
     background-color: #2A8C82;
@@ -96,89 +95,20 @@ h1, h2, h3 {
     color: white;
 }
 
-/* TABEL ANGGOTA KELOMPOK */
-div[data-testid="stDataFrame"] {
-    border: 2px solid #234E43 !important;
-    border-radius: 14px !important;
-    overflow: hidden !important;
-    background-color: #FFFFFF !important;
-}
-
-/* TAMPILAN AREA TEBAL */
+/* Tampilan Bold */
 div[data-testid="stDataFrame"] canvas {
     border-radius: 12px;
 }
 
-/* HEADER HOME */
-.hero-box {
-    background: linear-gradient(120deg, #234E43, #2A8C82);
-    padding: 38px;
-    border-radius: 20px;
-    color: white;
-    margin-bottom: 28px;
-}
-
-.hero-box h1 {
-    color: white;
-    font-size: 38px;
-    font-weight: 750;
-    margin-bottom: 12px;
-}
-
-.hero-box p {
-    color: #E4F1E9;
-    font-size: 16px;
-    line-height: 1.7;
-}
-
-.eyebrow {
-    color: #E7C77A;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-/* KARTU MENU HOME */
-
-.st-key-upload-card,
-.st-key-upload-card [data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #DCEDE7 !important;
-    border: 1px solid #C6DED4 !important;
-    border-radius: 18px !important;
-}
-
-.st-key-supervised-card,
-.st-key-supervised-card [data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #E4E9F5 !important;
-    border: 1px solid #D0D9EC !important;
-    border-radius: 18px !important;
-}
-
-.st-key-unsupervised-card,
-.st-key-unsupervised-card [data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #F3EBD9 !important;
-    border: 1px solid #E9DDBF !important;
-    border-radius: 18px !important;
-}
-
-.st-key-results-card,
-.st-key-results-card [data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #E9E5EF !important;
-    border: 1px solid #DCD3E6 !important;
-    border-radius: 18px !important;
-}
-
-/* JUDUL KELOMPOK MENU DAN ANALISIS */
+/* Menu dan Analisis */
 [data-testid="stSidebar"] [data-testid="stNavSectionHeader"] {
     color: #F5F7F2 !important;
 }
 
-/* TEKS INFORMASI DATASET DI SIDEBAR */
+/* Teks Informasi Dataset */
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
     color: #F5F7F2 !important;
 }
-
 </style>
 """, unsafe_allow_html=True)
 

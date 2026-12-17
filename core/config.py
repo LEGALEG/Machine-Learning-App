@@ -1,8 +1,8 @@
 """Identitas aplikasi dan kelompok. Isi bagian ANGGOTA sebelum dikumpulkan."""
 
-NAMA_APP = "BAHLIL"  # TODO: ganti dengan nama aplikasi pilihan kelompok
+NAMA_APP = "BAHLIL App"  # TODO: ganti dengan nama aplikasi pilihan kelompok
 DESKRIPSI_APP = (
-    "BAHLIL (Basis ALgoritma Handal Layanan Inteligensi Lengkap) adalah Aplikasi web untuk analisis Supervised Learning (klasifikasi & regresi) dan "
+    "BAHLIL App (Basis Algoritma Handal Layanan Inteligensi Lengkap) adalah Aplikasi web untuk analisis Supervised Learning (klasifikasi & regresi) dan "
     "Unsupervised Learning (clustering) tanpa menulis kode. Unggah CSV, pilih fitur "
     "dan algoritma, atur parameter, lalu lihat dan unduh hasilnya."
 )

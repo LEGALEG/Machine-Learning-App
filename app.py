@@ -96,6 +96,12 @@ h1, h2, h3 {
 }
 
 /* Tampilan Bold */
+div[data-testid="stDataFrame"] {
+    border: 2px solid #234E43 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    background-color: #FFFFFF !important;
+}
 div[data-testid="stDataFrame"] canvas {
     border-radius: 12px;
 }

@@ -38,11 +38,43 @@ df: pd.DataFrame | None = st.session_state.df
 if df is not None:
     st.divider()
     st.subheader(f"Dataset: {st.session_state.nama_file}")
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Observasi", f"{df.shape[0]:,}")
-    m2.metric("Variabel", df.shape[1])
-    m3.metric("Missing values", int(df.isna().sum().sum()))
-    m4.metric("Baris duplikat", int(df.duplicated().sum()))
+    daftar_metrik = [
+        ("Observasi", f"{df.shape[0]:,}"),
+        ("Variabel", f"{df.shape[1]}"),
+        ("Missing values", f"{int(df.isna().sum().sum())}"),
+        ("Baris duplikat", f"{int(df.duplicated().sum())}"),
+    ]
+
+    kolom = st.columns(4)
+    for k, (nama, teks_nilai) in zip(kolom, daftar_metrik):
+        k.markdown(
+            f"""
+            <div style="
+                background-color: #FFFFFF;
+                border: 1.5px solid #C6DED4;
+                border-top: 4px solid #234E43;
+                border-radius: 14px;
+                padding: 14px 16px;
+                margin-bottom: 12px;
+                box-shadow: 0 4px 12px rgba(35, 78, 67, 0.08);
+            ">
+                <div style="
+                    color: #5C6F66;
+                    font-size: 13px;
+                    font-weight: 600;
+                    margin-bottom: 6px;
+                    line-height: 1.3;
+                ">{nama}</div>
+                <div style="
+                    color: #234E43;
+                    font-size: 26px;
+                    font-weight: 800;
+                    line-height: 1.2;
+                ">{teks_nilai}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     st.markdown("**Preview**")
     st.dataframe(df.head(20), width="stretch")

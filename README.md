@@ -1,56 +1,56 @@
-<p align="center">
-  <img src="assets/logo.png" alt="Logo ML Explorer" width="160">
-</p>
+<img src="assets/logo-uny.png" alt="Logo" width="70" align="right">
 
-<h1 align="center">ML Explorer</h1>
+<img src="assets/app-logo.png" alt="Logo BAHLIL" width="70" align="right">
+<h1>BAHLIL APP</h1>
 
-<p align="center">
-  Analisis machine learning dari file CSV, tanpa menulis kode.
-</p>
+**Basis Algoritma Handal Layanan Inteligensi Lengkap**
 
-Aplikasi web berbasis Streamlit untuk **klasifikasi**, **regresi**, dan **clustering**.
-Unggah data, pilih fitur dan algoritma, atur parameter, lalu lihat dan unduh hasilnya.
+> Temukan makna di setiap data.
 
-- **Aplikasi online:** https://nama-app.streamlit.app
+BAHLIL adalah aplikasi web untuk mempelajari dan menerapkan machine learning.
+Pengguna dapat menganalisis data **Supervised Learning** (klasifikasi dan regresi)
+dan **Unsupervised Learning** (clustering) tanpa menulis kode: unggah CSV, pilih
+fitur dan algoritma, atur parameter, lalu lihat dan unduh hasilnya.
+
+Aplikasi ini dirancang agar mudah dipahami, termasuk oleh pengguna yang baru
+mengenal machine learning.
+
+- **Aplikasi online:** [Buka BAHLIL APP](https://machine-learning-app-az4sux8itur5dmlkmgpk8c.streamlit.app/)
+- **Repositori:** [LEGALEG/Machine-Learning-App](https://github.com/LEGALEG/Machine-Learning-App)
 - **Tujuan:** tugas Project-Based Learning, Machine Learning Model Deployment
-
-
-# ML Explorer
-
-> TODO: ganti nama aplikasi, isi link deploy, dan lengkapi data anggota.
-
-Aplikasi web untuk analisis **Supervised Learning** (klasifikasi dan regresi) dan
-**Unsupervised Learning** (clustering) tanpa menulis kode. Pengguna mengunggah CSV,
-memilih fitur dan algoritma, mengatur parameter, lalu melihat dan mengunduh hasilnya.
-
-- Aplikasi online: `TODO: https://<nama-app>.streamlit.app`
-- Dibuat untuk tugas Project-Based Learning: Machine Learning Model Deployment.
 
 ## Fitur
 
 | Halaman | Isi |
 | --- | --- |
-| Home | Nama, deskripsi, anggota kelompok, navigasi |
-| Upload Data | Upload CSV, preview, jumlah observasi/variabel, missing values, statistik |
-| Supervised Learning | Pilih target & fitur, jenis tugas, algoritma, parameter, proporsi uji; metrik dan visualisasi |
-| Unsupervised Learning | Pilih fitur, algoritma, parameter; keanggotaan cluster, PCA 2D, profil cluster, metrik |
-| Results | Ringkasan hasil terakhir dan unduh CSV |
+| Home | Pengenalan BAHLIL APP, penjelasan dan rumus tiap algoritma, alur penggunaan, anggota kelompok |
+| Upload Data | Upload CSV atau dataset contoh, preview, jumlah observasi dan variabel, missing values, baris duplikat, info kolom, statistik deskriptif, histogram, boxplot|
+| Supervised Learning | Pilih target, fitur, jenis tugas, algoritma, parameter, dan proporsi data uji; metrik, interpretasi, visualisasi, unduh prediksi|
+| Unsupervised Learning | Pilih fitur, algoritma, dan parameter; metrik, interpretasi, PCA 2D, ukuran dan profil cluster, unduh hasil |
+| Results | Ringkasan hasil terakhir, parameter model, dan unduh CSV|
 
 ## Algoritma
 
-| Jenis | Algoritma | Metrik |
-| --- | --- | --- |
-| Klasifikasi | SVM (SVC) | Accuracy, precision, recall, F1 (macro), confusion matrix |
-| Regresi | Regresi Polinomial, SVM (SVR) | MAE, RMSE, R² |
-| Clustering | Mean Shift, DBSCAN | Silhouette, Davies-Bouldin, Calinski-Harabasz |
+| Jenis | Algoritma | Metrik | Visualisasi |
+| --- | --- | --- | --- |
+| Klasifikasi | SVM (SVC) | Accuracy, precision, recall, F1 (macro)| Confusion matrix |
+| Regresi | Regresi Polinomial, SVM (SVR) | MAE, RMSE, R² | Aktual vs prediksi, residual |
+| Clustering | Mean Shift, DBSCAN | Silhouette, Davies-Bouldin, Calinski-Harabasz | PCA 2D, ukuran cluster |
 
 ## Batasan input
 
-CSV, maksimal 5 MB, 5.000 baris, dan 30 fitur (+1 kolom target).
+- Format CSV
+- Ukuran maksimal 5 MB dan 5.000 baris
+- Maksimal 30 fitur ditambah 1 kolom target
+- Clustering hanya menerima fitur numerik
+
+Hasil analisis hanya tersimpan selama sesi berjalan. Hasil hilang jika halaman di-refresh atau dataset diganti.
 
 ## Cara menjalankan di komputer
 
 ```bash
+git clone https://github.com/LEGALEG/Machine-Learning-App.git
+cd Machine-Learning-App
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -58,8 +58,9 @@ streamlit run app.py
 ## Cara memakai
 
 1. Buka **Upload Data**, unggah CSV atau pilih dataset contoh di folder `data/`.
-2. Buka **Supervised Learning** atau **Unsupervised Learning**, atur pilihan di panel kiri, klik **Jalankan**.
-3. Lihat hasil di panel kanan, lalu unduh CSV di tab hasil atau di halaman **Results**.
+2. Buka **Supervised Learning** atau **Unsupervised Learning**, atur pilihan di panel kiri.
+3. Klik **Jalankan model** atau **Jalankan clustering**
+4. Lihat hasil di panel kanan, lalu unduh CSV di tab hasil atau di halaman **Results**.
 
 ## Dataset contoh
 
@@ -82,4 +83,4 @@ streamlit run app.py
 
 ## Teknologi
 
-Python, Streamlit, scikit-learn, pandas, Plotly. Deploy: Streamlit Community Cloud.
+Python, Streamlit, scikit-learn, pandas, NumPy, Plotly. Deploy: Streamlit Community Cloud.

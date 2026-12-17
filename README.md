@@ -1,3 +1,20 @@
+<p align="center">
+  <img src="assets/logo.png" alt="Logo ML Explorer" width="160">
+</p>
+
+<h1 align="center">ML Explorer</h1>
+
+<p align="center">
+  Analisis machine learning dari file CSV, tanpa menulis kode.
+</p>
+
+Aplikasi web berbasis Streamlit untuk **klasifikasi**, **regresi**, dan **clustering**.
+Unggah data, pilih fitur dan algoritma, atur parameter, lalu lihat dan unduh hasilnya.
+
+- **Aplikasi online:** https://nama-app.streamlit.app
+- **Tujuan:** tugas Project-Based Learning, Machine Learning Model Deployment
+
+
 # ML Explorer
 
 > TODO: ganti nama aplikasi, isi link deploy, dan lengkapi data anggota.

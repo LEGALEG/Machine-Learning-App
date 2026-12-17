@@ -26,48 +26,6 @@ st.markdown("""
     background-color: #234E43 !important;
 }
 
-
-/* FONT SIDEBAR */
-[data-testid="stSidebar"] {
-    font-family: "Inter", "Segoe UI", sans-serif;
-}
-
-/* JUDUL KELOMPOK MENU: MENU DAN ANALISIS */
-[data-testid="stSidebar"] [data-testid="stSidebarNav"] > div > div > div > span {
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    letter-spacing: 1.2px !important;
-    text-transform: uppercase;
-    color: #E7C77A !important;
-}
-
-/* TULISAN NAVIGASI */
-[data-testid="stSidebar"] [data-testid="stSidebarNav"] a {
-    font-family: "Inter", "Segoe UI", sans-serif !important;
-    font-size: 14px !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.2px;
-    border-radius: 12px !important;
-}
-
-/* TEKS MENU */
-[data-testid="stSidebar"] [data-testid="stSidebarNav"] a span {
-    font-weight: 600 !important;
-}
-
-/* MENU AKTIF */
-[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="page"] {
-    font-weight: 750 !important;
-}
-
-/* INFORMASI DATASET DI BAGIAN BAWAH */
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
-    font-family: "Inter", "Segoe UI", sans-serif !important;
-    font-size: 12px !important;
-    line-height: 1.7 !important;
-    letter-spacing: 0.1px;
-}
-
 /* PANAH SIDEBAR PUTIH */
 [data-testid="stSidebarCollapseButton"],
 [data-testid="stSidebarCollapseButton"] *,
@@ -146,7 +104,7 @@ div[data-testid="stDataFrame"] {
     background-color: #FFFFFF !important;
 }
 
-/* Tampilan area tabel */
+/* TAMPILAN AREA TEBAL */
 div[data-testid="stDataFrame"] canvas {
     border-radius: 12px;
 }

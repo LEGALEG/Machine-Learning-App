@@ -130,13 +130,13 @@ _P_SVM = [
      "min": 0.01, "max": 100.0, "langkah": 0.01,
      "bantuan": "Makin besar, model makin berusaha memasang data latih (risiko overfit)."},
     {"nama": "kernel", "label": "Kernel", "jenis": "pilihan",
-     "opsi": ["rbf", "linear", "poly", "sigmoid"], "default": "rbf",
-     "bantuan": "rbf dan poly membuat batas keputusan non-linear."},
+     "opsi": ["Radial Basis Function", "Linear", "Polinomial", "Sigmoid"], "default": "Radial Basis Function",
+     "bantuan": "Radial Basis Function dan Polinomial membuat batas keputusan Non-linear."},
     {"nama": "gamma", "label": "Gamma", "jenis": "pilihan",
-     "opsi": ["scale", "auto"], "default": "scale",
-     "bantuan": "Seberapa jauh pengaruh satu titik data (untuk rbf/poly/sigmoid)."},
-    {"nama": "degree", "label": "Derajat (khusus kernel poly)", "jenis": "int",
-     "default": 3, "min": 2, "max": 5, "langkah": 1, "bantuan": "Diabaikan bila kernel bukan poly."},
+     "opsi": ["Scale", "Auto"], "default": "Scale",
+     "bantuan": "Seberapa jauh pengaruh satu titik data (untuk Radial Basis Function/Polinomial/Sigmoid)."},
+    {"nama": "degree", "label": "Derajat (khusus kernel polinomial)", "jenis": "int",
+     "default": 3, "min": 2, "max": 5, "langkah": 1, "bantuan": "Diabaikan bila kernel bukan polinomial."},
 ]
 
 

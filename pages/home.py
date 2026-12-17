@@ -32,6 +32,7 @@ anggota_html = ""
 for i, anggota in enumerate(ANGGOTA, start=1):
     nama = html.escape(str(anggota.get("nama", "-")))
     nim = html.escape(str(anggota.get("NIM", "-")))
+    peran = html.escape(str(anggota.get("peran", "-")))  # peran diambil dari core/config.py
     nomor = str(i).zfill(2)
 
     anggota_html += f"""
@@ -40,7 +41,7 @@ for i, anggota in enumerate(ANGGOTA, start=1):
         <div class="team-info">
             <div class="team-name">{nama}</div>
             <div class="team-nim">NIM {nim}</div>
-            <div class="team-role">Tim Pengembang BAHLIL</div>
+            <div class="team-role">{peran}</div>
         </div>
         <div class="team-arrow">↗</div>
     </div>

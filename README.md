@@ -1,5 +1,5 @@
-<img src="assets/logo-uny.png" alt="Logo" width="70" align="right">
-<img src="assets/app-logo.png" alt="Logo BAHLIL" width="70" align="right">
+<img src="assets/logo-uny.png" alt="Logo UNY" height="44" align="right">
+<img src="assets/app-logo-tile.png" alt="Logo BAHLIL" height="44" align="right">
 <h1>BAHLIL APP</h1>
 
 **Basis Algoritma Handal Layanan Inteligensi Lengkap**

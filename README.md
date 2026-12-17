@@ -57,7 +57,11 @@ streamlit run app.py
 
 | Nama | NIM | Tugas |
 | --- | --- | --- |
-| TODO | TODO | TODO |
+| Khoirunnisa Dian Purnamasari | 24031030004 | Data Analyst |
+| Muhammad Fathurahman Zaki | 24031030016 | Machine Learning Analyst |
+| Fatima Nur Qory' Aina | 24031030021 | UI/UX Designer |
+| M. Fatih Annabil | 24031030032 | Machine Learning Developer |
+| Adika Rafif | 24031030045 | Project Leader & Software Engineer |
 
 ## Teknologi
 
